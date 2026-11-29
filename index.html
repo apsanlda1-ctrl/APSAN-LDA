@@ -4252,8 +4252,8 @@ body{background:#f5f8fb!important;color:#082b55!important;font-family:Arial,Helv
 .apsan-medical-hospital-bg{display:none!important}
 .apsan-medical-doctor-photo{right:0!important;bottom:0!important;height:100%!important;width:100%!important;object-fit:contain!important;object-position:center bottom!important}
 .apsan-medical-steps{display:grid!important;grid-template-columns:1fr 18px 1fr 18px 1fr!important;align-items:center!important;gap:8px!important}
-.apsan-medical-steps>span{display:flex!important;flex-direction:row!important;align-items:center!important;white-space:normal!important;font-size:15px!important;line-height:1.2!important}
-.apsan-medical-steps>span:before{content:attr(data-step)!important;display:grid!important;place-items:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;color:white!important;font-weight:900!important}
+.apsan-medical-steps>span{display:flex!important;flex-direction:row!important;align-items:center!important;white-space:normal!important;font-size:0!important;line-height:1.2!important}
+.apsan-medical-steps>span:before{content:attr(data-step)!important;display:grid!important;place-items:center!important;flex:0 0 42px!important;width:42px!important;height:42px!important;color:white!important;font-size:15px!important;font-weight:900!important}
 .apsan-medical-steps>span.active:before{background:#0872c7!important}
 .apsan-medical-steps>span small{font-size:14px!important}
 .apsan-medical-step-panel[hidden]{display:none!important}
@@ -4263,7 +4263,7 @@ body{background:#f5f8fb!important;color:#082b55!important;font-family:Arial,Helv
 .apsan-medical-step-actions button:disabled{opacity:.65;cursor:wait}
 @media(max-width:600px){
  .apsan-medical-steps{grid-template-columns:1fr 8px 1fr 8px 1fr!important;padding:16px 10px!important;gap:4px!important}
- .apsan-medical-steps>span{font-size:10px!important;gap:5px!important}
+ .apsan-medical-steps>span{font-size:0!important;gap:5px!important}
  .apsan-medical-steps>span:before{flex:0 0 30px!important;width:30px!important;height:30px!important}
  .apsan-medical-steps>span small{font-size:10px!important}
  .apsan-medical-step-actions button{min-height:48px;padding:0 18px;font-size:14px}
@@ -4273,12 +4273,12 @@ body{background:#f5f8fb!important;color:#082b55!important;font-family:Arial,Helv
 (function(){
  const form=document.getElementById('apsanMedicalForm');
  const modal=document.getElementById('apsan-medical-booking');
- if(!form||form.dataset.stepNavigation==='ready')return;
- form.dataset.stepNavigation='ready';
+ if(!form||!modal||form.dataset.stepNavigation==='ready')return;
  const sections=Array.from(form.querySelectorAll(':scope > .apsan-medical-section'));
  const steps=Array.from(modal.querySelectorAll('.apsan-medical-steps > span'));
- if(sections.length<4)return;
- // Step 1: patient data; Step 2: location and consultation; Step 3: documents/payment.
+ const submitActions=form.querySelector('.apsan-medical-actions');
+ if(sections.length!==4||steps.length!==3||!submitActions)return;
+ form.dataset.stepNavigation='ready';
  const groups=[[sections[0]],[sections[1],sections[2]],[sections[3]]];
  groups.forEach((group,index)=>{
    const wrapper=document.createElement('div');
@@ -4291,33 +4291,54 @@ body{background:#f5f8fb!important;color:#082b55!important;font-family:Arial,Helv
  const actions=document.createElement('div');
  actions.className='apsan-medical-step-actions';
  actions.innerHTML='<button type="button" class="secondary" data-prev hidden>Voltar</button><button type="button" data-next>Próximo passo <i class="fas fa-chevron-right"></i></button>';
- form.querySelector('.apsan-medical-actions').before(actions);
+ submitActions.before(actions);
  let current=0;
  function showStep(index){
    current=Math.max(0,Math.min(index,panels.length-1));
-   panels.forEach((p,i)=>p.hidden=i!==current);
-   steps.forEach((s,i)=>{s.classList.toggle('active',i===current);s.dataset.step=String(i+1);});
+   panels.forEach((panel,i)=>panel.hidden=i!==current);
+   steps.forEach((step,i)=>{
+     step.classList.toggle('active',i===current);
+     step.dataset.step=String(i+1);
+     step.setAttribute('aria-current',i===current?'step':'false');
+   });
    actions.querySelector('[data-prev]').hidden=current===0;
-   const next=actions.querySelector('[data-next]');
-   next.hidden=current===panels.length-1;
-   form.querySelector('.apsan-medical-actions').hidden=current!==panels.length-1;
+   actions.querySelector('[data-next]').hidden=current===panels.length-1;
+   submitActions.hidden=current!==panels.length-1;
    const panel=modal.querySelector('.apsan-medical-panel');
    if(panel)panel.scrollTo({top:0,behavior:'smooth'});
  }
- function validateCurrent(){
-   const fields=panels[current].querySelectorAll('input,select,textarea');
+ function validatePanel(index){
+   const fields=panels[index].querySelectorAll('input,select,textarea');
    for(const field of fields){
-     if(field.disabled||field.type==='hidden'||field.type==='file')continue;
-     if(!field.checkValidity()){field.reportValidity();field.focus();return false;}
+     if(field.disabled||field.type==='hidden')continue;
+     if(!field.checkValidity()){
+       showStep(index);
+       requestAnimationFrame(()=>{field.reportValidity();field.focus({preventScroll:false});});
+       return false;
+     }
    }
    return true;
  }
  actions.querySelector('[data-next]').addEventListener('click',()=>{
-   if(!validateCurrent())return;
-   showStep(current+1);
+   if(validatePanel(current))showStep(current+1);
  });
  actions.querySelector('[data-prev]').addEventListener('click',()=>showStep(current-1));
- // The form's real submit handler remains responsible for Firebase and WhatsApp.
+ // Validate every step before the existing Firebase/WhatsApp submit handler runs.
+ form.addEventListener('submit',function(event){
+   for(let i=0;i<panels.length;i++){
+     const fields=panels[i].querySelectorAll('input,select,textarea');
+     for(const field of fields){
+       if(field.disabled||field.type==='hidden')continue;
+       if(!field.checkValidity()){
+         event.preventDefault();
+         event.stopImmediatePropagation();
+         showStep(i);
+         requestAnimationFrame(()=>{field.reportValidity();field.focus({preventScroll:false});});
+         return;
+       }
+     }
+   }
+ },true);
  showStep(0);
 })();
 </script>
