@@ -2372,8 +2372,8 @@ body{background:radial-gradient(circle at 10% 0%,rgba(34,199,232,.08),transparen
  specialists.forEach(x=>spec.add(new Option(x,x)));
  if(date)date.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 })();
-function openApsanMedicalBooking(){const el=document.getElementById("apsan-medical-booking");if(!el)return;el.classList.add("open");el.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";const panel=el.querySelector(".apsan-medical-panel");if(panel)panel.scrollTop=0}
-function closeApsanMedicalBooking(){const el=document.getElementById("apsan-medical-booking");if(!el)return;el.classList.remove("open");el.setAttribute("aria-hidden","true");document.body.style.overflow=""}
+function openApsanMedicalBooking(){const el=document.getElementById("apsan-medical-booking");if(!el)return;el.classList.add("open","active");el.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";const panel=el.querySelector(".apsan-medical-panel");if(panel)panel.scrollTop=0}
+function closeApsanMedicalBooking(){const el=document.getElementById("apsan-medical-booking");if(!el)return;el.classList.remove("open","active");el.setAttribute("aria-hidden","true");document.body.style.overflow=""}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeApsanMedicalBooking()});
 document.getElementById("apsan-medical-booking")?.addEventListener("click",e=>{if(e.target.id==="apsan-medical-booking")closeApsanMedicalBooking()});
 document.getElementById("apsanMedicalForm")?.addEventListener("submit",async function(e){
