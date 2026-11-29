@@ -2250,6 +2250,14 @@ body{background:radial-gradient(circle at 10% 0%,rgba(34,199,232,.08),transparen
  <div class="apsan-medical-panel" role="dialog" aria-modal="true" aria-labelledby="apsanMedicalTitle">
   <button type="button" class="apsan-medical-close" onclick="closeApsanMedicalBooking()" aria-label="Fechar">×</button>
   <header class="apsan-medical-header apsan-medical-hero">
+  <div class="apsan-medical-notice-strip" role="region" aria-label="Avisos importantes para marcação de consultas">
+   <div class="apsan-medical-notice-track">
+    <span><i class="fas fa-calendar-check"></i> Atenção: devido à elevada procura, recomendamos marcar a sua consulta com pelo menos 7 dias de antecedência.</span><b aria-hidden="true">✦</b>
+    <span><i class="fas fa-plane-departure"></i> Evite imprevistos: solicite o agendamento antes da data prevista da sua viagem à Namíbia.</span><b aria-hidden="true">✦</b>
+    <span><i class="fas fa-headset"></i> A APSAN acompanha o seu pedido e mantém-no informado pelo WhatsApp.</span><b aria-hidden="true">✦</b>
+    <span><i class="fas fa-calendar-check"></i> Atenção: devido à elevada procura, recomendamos marcar a sua consulta com pelo menos 7 dias de antecedência.</span><b aria-hidden="true">✦</b>
+   </div>
+  </div>
   <div class="apsan-medical-brandline"><button type="button" class="apsan-medical-menu" aria-label="Menu"><i class="fas fa-bars"></i></button><img class="apsan-medical-logo" src="logo.jpeg?v=20261129" alt="APSAN, LDA — logótipo oficial"><div class="apsan-medical-brand-copy"><b>APSAN, LDA</b><small>A PRESTADORA DE SERVIÇOS<br>ANGOLA E NAMÍBIA</small></div><span class="apsan-medical-brand-divider"></span><span class="apsan-medical-service-tag"><i class="fas fa-stethoscope"></i><b>Assistência<br>Médica<br>Internacional</b></span></div>
   <div class="apsan-medical-hero-main"><div class="apsan-medical-heading"><span class="apsan-medical-eyebrow">CUIDAMOS DE CADA ETAPA DA SUA VIAGEM</span><h2 id="apsanMedicalTitle">Marcar Consulta Médica <em>na Namíbia</em></h2><p>Preencha os seus dados. A equipa APSAN tratará do agendamento e entrará em contacto consigo pelo WhatsApp.</p></div>
    <div class="apsan-medical-doctor-art" aria-hidden="true"><div class="apsan-medical-hospital-bg"></div><img class="apsan-medical-doctor-photo" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&amp;fit=crop&amp;w=900&amp;q=90" alt=""></div>
@@ -4601,6 +4609,17 @@ body{background:#f5f8fb!important;color:#082b55!important;font-family:Arial,Helv
  #apsan-medical-booking .apsan-medical-heading p{font-size:14px!important;line-height:1.48!important;margin-top:12px!important}
  #apsan-medical-booking .apsan-medical-doctor-art{min-height:250px!important}
 }
+</style>
+<style id="apsan-medical-notice-marquee">
+#apsan-medical-booking .apsan-medical-notice-strip{position:relative;z-index:8;width:calc(100% + 68px);height:42px;margin:-16px -34px 12px;padding:0;overflow:hidden;display:flex;align-items:center;background:#fff;color:#07356e;border-bottom:2px solid #e5b84b;box-shadow:0 2px 7px #001b3e12}
+#apsan-medical-booking .apsan-medical-notice-track{display:flex;align-items:center;gap:30px;width:max-content;white-space:nowrap;will-change:transform;animation:apsanMedicalNoticeScroll 48s linear infinite}
+#apsan-medical-booking .apsan-medical-notice-track span{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:800;letter-spacing:.1px}
+#apsan-medical-booking .apsan-medical-notice-track span i{color:#0b76bd;font-size:14px}
+#apsan-medical-booking .apsan-medical-notice-track>b{color:#d2a33b;font-size:16px}
+#apsan-medical-booking .apsan-medical-notice-strip:hover .apsan-medical-notice-track{animation-play-state:paused}
+@keyframes apsanMedicalNoticeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:650px){#apsan-medical-booking .apsan-medical-notice-strip{width:calc(100% + 28px);height:39px;margin:-9px -14px 9px}#apsan-medical-booking .apsan-medical-notice-track{gap:22px;animation-duration:42s}#apsan-medical-booking .apsan-medical-notice-track span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#apsan-medical-booking .apsan-medical-notice-track{animation:none!important;transform:none!important}}
 </style>
 </body>
 </html>
