@@ -2254,9 +2254,9 @@ body{background:radial-gradient(circle at 10% 0%,rgba(34,199,232,.08),transparen
   <div class="apsan-medical-hero-main"><div class="apsan-medical-heading"><span class="apsan-medical-eyebrow">CUIDAMOS DE CADA ETAPA DA SUA VIAGEM</span><h2 id="apsanMedicalTitle">Marcar Consulta Médica <em>na Namíbia</em></h2><p>Preencha os seus dados e solicite a marcação. A equipa APSAN acompanhará o seu pedido e entrará em contacto pelo WhatsApp.</p><div class="apsan-medical-benefits"><span><i class="fas fa-shield-alt"></i> Marcação segura</span><span><i class="fas fa-user-friends"></i> Acompanhamento</span><span><i class="fab fa-whatsapp"></i> Apoio via WhatsApp</span></div></div>
    <div class="apsan-medical-doctor-art" aria-hidden="true"><div class="apsan-medical-hospital-bg"></div><div class="apsan-medical-namibia-flag">🇳🇦</div><img class="apsan-medical-doctor-photo" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&amp;fit=crop&amp;w=900&amp;q=90" alt=""></div>
   </div>
-  <div class="apsan-medical-ribbon"><span><i class="fas fa-check-circle"></i> Atendimento personalizado</span><span><i class="fas fa-file-medical"></i> Gestão da documentação</span><span><i class="fas fa-headset"></i> Suporte ao paciente</span></div>
+  <div class="apsan-medical-ribbon"><span><i class="fas fa-check-circle"></i> Atendimento personalizado</span><span><i class="fas fa-file-medical"></i> Gestão da documentação</span><span><i class="fas fa-headset"></i> Suporte ao paciente</span><span><i class="fas fa-calendar-check"></i> Agendamento antecipado</span></div><a class="apsan-medical-quick-whatsapp" href="https://wa.me/244944403093?text=Ol%C3%A1%2C%20pretendo%20obter%20apoio%20para%20marcar%20uma%20consulta%20m%C3%A9dica%20na%20Nam%C3%ADbia." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Precisa de ajuda? Fale connosco</a>
  </header>
-  <div class="apsan-medical-steps"><span class="active">1 <small>Dados do paciente</small></span><i></i><span>2 <small>Consulta e documentos</small></span><i></i><span>3 <small>Envio do pedido</small></span></div>
+  <div class="apsan-medical-steps"><span class="active">1 <small>Dados do paciente</small></span><i></i><span>2 <small>Consulta e documentos</small></span><i></i><span>3 <small>Envio do pedido</small></span></div><div class="apsan-medical-booking-tip"><i class="fas fa-info-circle"></i><span><b>Planeie com antecedência:</b> recomendamos solicitar a marcação pelo menos 7 dias antes da data pretendida.</span></div>
   <form id="apsanMedicalForm" class="apsan-medical-form">
    <section class="apsan-medical-section"><h3><i class="fas fa-user"></i> Dados do Paciente</h3>
     <div class="apsan-medical-grid"><label>Nome completo *<input name="patientName" required maxlength="120" placeholder="Nome completo do paciente"></label><label>Idade *<input name="age" required type="number" min="0" max="120" placeholder="Idade"></label><label>Sexo *<select name="sex" required><option value="">Seleccione</option><option>Feminino</option><option>Masculino</option><option>Prefiro não informar</option></select></label><label>Contacto / WhatsApp *<input name="phone" required type="tel" placeholder="+244 9XX XXX XXX"></label><label class="wide">E-mail (opcional)<input name="email" type="email" placeholder="email@exemplo.com"></label></div>
@@ -4342,6 +4342,62 @@ body{background:#f5f8fb!important;color:#082b55!important;font-family:Arial,Helv
  showStep(0);
 })();
 </script>
+
+
+<style id="apsan-medical-mobile-polish">
+/* Refinamento visual mobile — mantém o logótipo oficial logo.png */
+#apsan-medical-booking .apsan-medical-panel{border:0!important}
+#apsan-medical-booking .apsan-medical-brandline{gap:clamp(5px,1.5vw,14px)!important}
+#apsan-medical-booking .apsan-medical-logo{width:clamp(72px,12vw,145px)!important;height:clamp(62px,9vw,92px)!important;object-fit:contain!important;background:#fff!important;border-radius:3px}
+#apsan-medical-booking .apsan-medical-brand-copy{align-items:flex-start!important}
+#apsan-medical-booking .apsan-medical-brand-copy b{font-size:clamp(16px,3vw,30px)!important}
+#apsan-medical-booking .apsan-medical-brand-copy small{text-align:left!important;font-size:clamp(7px,1.1vw,11px)!important}
+#apsan-medical-booking .apsan-medical-ribbon{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center}
+#apsan-medical-booking .apsan-medical-ribbon span{justify-content:center;text-align:center;line-height:1.25}
+#apsan-medical-booking .apsan-medical-quick-whatsapp{display:flex;align-items:center;justify-content:center;gap:9px;margin:0;padding:11px 16px;background:#e9f8ef;color:#087b43;text-decoration:none;font-weight:800;font-size:14px;border-bottom:1px solid #d3ecdc}
+#apsan-medical-booking .apsan-medical-quick-whatsapp i{font-size:21px}
+#apsan-medical-booking .apsan-medical-booking-tip{display:flex;align-items:flex-start;gap:11px;margin:0 32px 18px;padding:13px 16px;border-radius:14px;background:#e8f2ff;color:#173c6b;font-size:14px;line-height:1.45}
+#apsan-medical-booking .apsan-medical-booking-tip>i{font-size:20px;color:#0875c8;flex:0 0 auto;margin-top:1px}
+#apsan-medical-booking .apsan-medical-section h3{display:flex;align-items:center;gap:11px;border-radius:12px!important}
+#apsan-medical-booking .apsan-medical-grid label{line-height:1.35}
+#apsan-medical-booking .apsan-medical-grid input:focus,#apsan-medical-booking .apsan-medical-grid select:focus,#apsan-medical-booking .apsan-medical-grid textarea:focus{outline:3px solid #0b78c52a;border-color:#0876c9}
+#apsan-medical-booking .apsan-medical-step-actions{justify-content:space-between!important;padding:8px 4px 18px!important}
+#apsan-medical-booking .apsan-medical-step-actions button{min-width:125px;min-height:52px;border-radius:14px!important}
+#apsan-medical-booking .apsan-medical-step-actions [data-next]{margin-left:auto}
+#apsan-medical-booking .apsan-medical-actions{display:flex;gap:12px;flex-wrap:wrap}
+#apsan-medical-booking .apsan-medical-submit{min-height:54px;border-radius:14px!important}
+#apsan-medical-booking .apsan-medical-privacy{line-height:1.5}
+@media(max-width:650px){
+ #apsan-medical-booking .apsan-medical-hero{padding:8px 13px 0!important}
+ #apsan-medical-booking .apsan-medical-brandline{min-height:76px!important;padding:0 38px 8px 0!important}
+ #apsan-medical-booking .apsan-medical-logo{width:68px!important;height:62px!important}
+ #apsan-medical-booking .apsan-medical-brand-copy b{font-size:15px!important}
+ #apsan-medical-booking .apsan-medical-brand-copy small{font-size:6px!important;letter-spacing:0!important}
+ #apsan-medical-booking .apsan-medical-brand-divider{height:48px!important;margin:0 3px!important}
+ #apsan-medical-booking .apsan-medical-service-tag{font-size:9px!important;max-width:95px!important;gap:4px!important}
+ #apsan-medical-booking .apsan-medical-service-tag i{width:36px!important;height:36px!important;flex-basis:36px!important;font-size:17px!important}
+ #apsan-medical-booking .apsan-medical-hero-main{grid-template-columns:1fr .85fr!important;min-height:250px!important}
+ #apsan-medical-booking .apsan-medical-heading h2{font-size:clamp(25px,7vw,34px)!important}
+ #apsan-medical-booking .apsan-medical-heading p{font-size:12px!important}
+ #apsan-medical-booking .apsan-medical-benefits span{font-size:8px!important}
+ #apsan-medical-booking .apsan-medical-doctor-art{min-height:225px!important}
+ #apsan-medical-booking .apsan-medical-ribbon{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:12px 8px!important;gap:12px 5px!important;margin:0 -13px!important}
+ #apsan-medical-booking .apsan-medical-ribbon span{font-size:9px!important;gap:5px!important}
+ #apsan-medical-booking .apsan-medical-ribbon i{font-size:17px!important}
+ #apsan-medical-booking .apsan-medical-quick-whatsapp{font-size:12px;padding:10px}
+ #apsan-medical-booking .apsan-medical-booking-tip{margin:0 10px 14px!important;padding:11px 12px!important;font-size:12px!important}
+ #apsan-medical-booking .apsan-medical-steps{padding:16px 9px!important}
+ #apsan-medical-booking .apsan-medical-steps>span{gap:4px!important}
+ #apsan-medical-booking .apsan-medical-steps>span small{font-size:9px!important;line-height:1.2}
+ #apsan-medical-booking .apsan-medical-form{padding:0 10px 18px!important}
+ #apsan-medical-booking .apsan-medical-section{padding:13px!important;border-radius:17px!important}
+ #apsan-medical-booking .apsan-medical-section h3{font-size:17px!important}
+ #apsan-medical-booking .apsan-medical-grid{gap:13px 10px!important}
+ #apsan-medical-booking .apsan-medical-grid label{font-size:13px!important}
+ #apsan-medical-booking .apsan-medical-grid input,#apsan-medical-booking .apsan-medical-grid select{height:54px!important;font-size:14px!important}
+ #apsan-medical-booking .apsan-medical-step-actions button{min-width:112px;padding:0 15px!important;font-size:14px!important}
+}
+</style>
 
 </body>
 </html>
