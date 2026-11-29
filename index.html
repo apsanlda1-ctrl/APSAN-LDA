@@ -4303,7 +4303,7 @@ body{background:#f5f8fb!important;color:#082b55!important;font-family:Arial,Helv
    });
    actions.querySelector('[data-prev]').hidden=current===0;
    actions.querySelector('[data-next]').hidden=current===panels.length-1;
-   submitActions.hidden=current!==panels.length-1;
+   submitActions.classList.toggle('apsan-medical-actions-hidden',current!==panels.length-1); submitActions.setAttribute('aria-hidden',current!==panels.length-1?'true':'false'); submitActions.querySelectorAll('button').forEach(button=>button.tabIndex=current===panels.length-1?0:-1);
    const panel=modal.querySelector('.apsan-medical-panel');
    if(panel)panel.scrollTo({top:0,behavior:'smooth'});
  }
@@ -4399,5 +4399,48 @@ body{background:#f5f8fb!important;color:#082b55!important;font-family:Arial,Helv
 }
 </style>
 
+<style id="apsan-medical-header-and-submit-fix">
+#apsan-medical-booking .apsan-medical-actions-hidden,#apsan-medical-booking .apsan-medical-actions[aria-hidden="true"]{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+#apsan-medical-booking .apsan-medical-hero{padding:14px 34px 0!important;background:linear-gradient(125deg,#062653 0%,#073d79 58%,#0878b9 100%)!important}
+#apsan-medical-booking .apsan-medical-brandline{display:grid!important;grid-template-columns:104px minmax(0,1fr) 3px auto!important;align-items:center!important;gap:16px!important;min-height:104px!important;padding:5px 58px 14px 0!important;border-bottom:1px solid #ffffff65!important}
+#apsan-medical-booking .apsan-medical-menu{display:none!important}
+#apsan-medical-booking .apsan-medical-logo{grid-column:1;width:100px!important;height:86px!important;padding:5px!important;object-fit:contain!important;background:#fff!important;border-radius:9px!important;box-shadow:0 5px 16px #00142f35}
+#apsan-medical-booking .apsan-medical-brand-copy{grid-column:2;align-items:flex-start!important;gap:5px!important}
+#apsan-medical-booking .apsan-medical-brand-copy b{font-size:clamp(21px,3vw,32px)!important;letter-spacing:.2px!important}
+#apsan-medical-booking .apsan-medical-brand-copy small{text-align:left!important;font-size:10px!important;line-height:1.45!important;letter-spacing:.6px!important}
+#apsan-medical-booking .apsan-medical-brand-divider{grid-column:3;height:65px!important;margin:0 4px!important}
+#apsan-medical-booking .apsan-medical-service-tag{grid-column:4;max-width:190px!important;gap:10px!important;font-size:14px!important}
+#apsan-medical-booking .apsan-medical-service-tag i{width:54px!important;height:54px!important;flex:0 0 54px!important;font-size:26px!important;border-width:2px!important}
+#apsan-medical-booking .apsan-medical-hero-main{min-height:315px!important;padding:24px 0!important;grid-template-columns:1.05fr .95fr!important;gap:18px!important}
+#apsan-medical-booking .apsan-medical-heading h2{font-size:clamp(32px,4.5vw,48px)!important;line-height:1.08!important}
+#apsan-medical-booking .apsan-medical-heading p{font-size:16px!important;line-height:1.5!important}
+#apsan-medical-booking .apsan-medical-benefits{gap:8px!important}
+#apsan-medical-booking .apsan-medical-benefits span{font-size:11px!important;padding:8px 10px!important}
+#apsan-medical-booking .apsan-medical-doctor-art{min-height:290px!important}
+#apsan-medical-booking .apsan-medical-doctor-photo{object-fit:cover!important;object-position:center 15%!important;border-radius:24px 0 0 24px!important}
+#apsan-medical-booking .apsan-medical-ribbon{margin:0 -34px!important;padding:16px 24px!important}
+@media(max-width:650px){
+#apsan-medical-booking .apsan-medical-hero{padding:10px 14px 0!important}
+#apsan-medical-booking .apsan-medical-brandline{grid-template-columns:72px minmax(0,1fr) 2px auto!important;gap:9px!important;min-height:78px!important;padding:0 38px 10px 0!important}
+#apsan-medical-booking .apsan-medical-logo{width:68px!important;height:64px!important;padding:3px!important;border-radius:6px!important}
+#apsan-medical-booking .apsan-medical-brand-copy{gap:3px!important}
+#apsan-medical-booking .apsan-medical-brand-copy b{font-size:17px!important;white-space:nowrap!important}
+#apsan-medical-booking .apsan-medical-brand-copy small{font-size:7px!important;letter-spacing:0!important;line-height:1.35!important}
+#apsan-medical-booking .apsan-medical-brand-divider{height:42px!important;margin:0 2px!important}
+#apsan-medical-booking .apsan-medical-service-tag{max-width:100px!important;gap:5px!important;font-size:9px!important;line-height:1.25!important}
+#apsan-medical-booking .apsan-medical-service-tag i{width:34px!important;height:34px!important;flex:0 0 34px!important;font-size:16px!important}
+#apsan-medical-booking .apsan-medical-close{top:10px!important;right:9px!important;width:34px!important;height:34px!important;font-size:22px!important}
+#apsan-medical-booking .apsan-medical-hero-main{grid-template-columns:1.05fr .85fr!important;min-height:250px!important;gap:4px!important;padding:19px 0 14px!important}
+#apsan-medical-booking .apsan-medical-heading h2{font-size:clamp(25px,7vw,34px)!important;margin-bottom:12px!important}
+#apsan-medical-booking .apsan-medical-heading p{font-size:12px!important;line-height:1.45!important}
+#apsan-medical-booking .apsan-medical-benefits{gap:5px!important;margin-top:12px!important}
+#apsan-medical-booking .apsan-medical-benefits span{font-size:8px!important;padding:6px 7px!important}
+#apsan-medical-booking .apsan-medical-doctor-art{min-height:215px!important}
+#apsan-medical-booking .apsan-medical-doctor-photo{width:115%!important;height:100%!important;right:-10%!important;border-radius:18px 0 0 18px!important}
+#apsan-medical-booking .apsan-medical-ribbon{margin:0 -14px!important;padding:12px 8px!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px 5px!important}
+#apsan-medical-booking .apsan-medical-ribbon span{font-size:9px!important;line-height:1.25!important;justify-content:center!important;text-align:center!important}
+#apsan-medical-booking .apsan-medical-ribbon i{font-size:17px!important}
+}
+</style>
 </body>
 </html>
