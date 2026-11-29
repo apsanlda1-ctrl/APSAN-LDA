@@ -2248,7 +2248,7 @@ body{background:radial-gradient(circle at 10% 0%,rgba(34,199,232,.08),transparen
 </section>
 <section id="apsan-medical-booking" class="apsan-medical-overlay" aria-hidden="true">
  <div class="apsan-medical-panel" role="dialog" aria-modal="true" aria-labelledby="apsanMedicalTitle">
-  <button type="button" class="apsan-medical-close" onclick="closeApsanMedicalBooking()" aria-label="Fechar">×</button>
+  
   <header class="apsan-medical-header apsan-medical-hero">
   <div class="apsan-medical-notice-strip" role="region" aria-label="Avisos importantes para marcação de consultas">
    <div class="apsan-medical-notice-track">
@@ -2258,7 +2258,7 @@ body{background:radial-gradient(circle at 10% 0%,rgba(34,199,232,.08),transparen
     <span><i class="fas fa-calendar-check"></i> Atenção: devido à elevada procura, recomendamos marcar a sua consulta com pelo menos 7 dias de antecedência.</span><b aria-hidden="true">✦</b>
    </div>
   </div>
-  <div class="apsan-medical-brandline"><button type="button" class="apsan-medical-menu" aria-label="Menu"><i class="fas fa-bars"></i></button><img class="apsan-medical-logo" src="logo.jpeg?v=20261129" alt="APSAN, LDA — logótipo oficial"><div class="apsan-medical-brand-copy"><b>APSAN, LDA</b><small>A PRESTADORA DE SERVIÇOS<br>ANGOLA E NAMÍBIA</small></div><span class="apsan-medical-brand-divider"></span><span class="apsan-medical-service-tag"><i class="fas fa-stethoscope"></i><b>Assistência<br>Médica<br>Internacional</b></span></div>
+  <div class="apsan-medical-brandline"><img class="apsan-medical-logo" src="logo.jpeg?v=20261129" alt="APSAN, LDA — logótipo oficial"><div class="apsan-medical-brand-copy"><b>APSAN, LDA</b><small>A PRESTADORA DE SERVIÇOS<br>ANGOLA E NAMÍBIA</small></div><span class="apsan-medical-brand-divider"></span><span class="apsan-medical-service-tag"><i class="fas fa-stethoscope"></i><b>Assistência<br>Médica<br>Internacional</b></span></div>
   <div class="apsan-medical-hero-main"><div class="apsan-medical-heading"><span class="apsan-medical-eyebrow">CUIDAMOS DE CADA ETAPA DA SUA VIAGEM</span><h2 id="apsanMedicalTitle">Marcar Consulta Médica <em>na Namíbia</em></h2><p>Preencha os seus dados. A equipa APSAN tratará do agendamento e entrará em contacto consigo pelo WhatsApp.</p></div>
    <div class="apsan-medical-doctor-art" aria-hidden="true"><div class="apsan-medical-hospital-bg"></div><img class="apsan-medical-doctor-photo" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&amp;fit=crop&amp;w=900&amp;q=90" alt=""></div>
   </div>
@@ -2380,10 +2380,22 @@ body{background:radial-gradient(circle at 10% 0%,rgba(34,199,232,.08),transparen
  specialists.forEach(x=>spec.add(new Option(x,x)));
  if(date)date.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 })();
-function openApsanMedicalBooking(){const el=document.getElementById("apsan-medical-booking");if(!el)return;el.classList.add("open","active");el.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";const panel=el.querySelector(".apsan-medical-panel");if(panel)panel.scrollTop=0}
-function closeApsanMedicalBooking(){const el=document.getElementById("apsan-medical-booking");if(!el)return;el.classList.remove("open","active");el.setAttribute("aria-hidden","true");document.body.style.overflow=""}
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeApsanMedicalBooking()});
-document.getElementById("apsan-medical-booking")?.addEventListener("click",e=>{if(e.target.id==="apsan-medical-booking")closeApsanMedicalBooking()});
+function openApsanMedicalBooking(){
+ const el=document.getElementById("apsan-medical-booking");if(!el)return;
+ if(!el.classList.contains("open")){
+  history.pushState({apsanMedicalBooking:true},"",location.href);
+ }
+ el.classList.add("open","active");el.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";
+ const panel=el.querySelector(".apsan-medical-panel");if(panel)panel.scrollTop=0;
+}
+function closeApsanMedicalBooking(){
+ const el=document.getElementById("apsan-medical-booking");if(!el)return;
+ el.classList.remove("open","active");el.setAttribute("aria-hidden","true");document.body.style.overflow="";
+}
+window.addEventListener("popstate",()=>{
+ const el=document.getElementById("apsan-medical-booking");
+ if(el&&el.classList.contains("open"))closeApsanMedicalBooking();
+});
 document.getElementById("apsanMedicalForm")?.addEventListener("submit",async function(e){
  e.preventDefault();
  const f=e.currentTarget;
@@ -4620,6 +4632,27 @@ body{background:#f5f8fb!important;color:#082b55!important;font-family:Arial,Helv
 @keyframes apsanMedicalNoticeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:650px){#apsan-medical-booking .apsan-medical-notice-strip{width:calc(100% + 28px);height:39px;margin:-9px -14px 9px}#apsan-medical-booking .apsan-medical-notice-track{gap:22px;animation-duration:42s}#apsan-medical-booking .apsan-medical-notice-track span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){#apsan-medical-booking .apsan-medical-notice-track{animation:none!important;transform:none!important}}
+</style>
+<style id="apsan-medical-notice-and-header-final-fix">
+/* Faixa de avisos: fundo branco sólido e texto azul escuro legível. */
+#apsan-medical-booking .apsan-medical-notice-strip{background:#fff!important;color:#07356e!important;opacity:1!important;isolation:isolate!important}
+#apsan-medical-booking .apsan-medical-notice-track span{color:#07356e!important;text-shadow:none!important;opacity:1!important}
+#apsan-medical-booking .apsan-medical-notice-track span i{color:#0876c9!important}
+/* Remoção do menu hambúrguer: o logótipo passa para a primeira coluna. */
+#apsan-medical-booking .apsan-medical-brandline{grid-template-columns:90px minmax(0,1fr) 3px auto!important;gap:12px!important}
+#apsan-medical-booking .apsan-medical-logo{grid-column:1!important;margin:0!important;justify-self:start!important}
+#apsan-medical-booking .apsan-medical-brand-copy{grid-column:2!important}
+#apsan-medical-booking .apsan-medical-brand-divider{grid-column:3!important}
+#apsan-medical-booking .apsan-medical-service-tag{grid-column:4!important}
+#apsan-medical-booking .apsan-medical-menu,#apsan-medical-booking .apsan-medical-close{display:none!important}
+@media(max-width:650px){
+ #apsan-medical-booking .apsan-medical-brandline{grid-template-columns:68px minmax(0,1fr) 2px 86px!important;gap:7px!important;min-height:92px!important;padding:20px 4px 10px 0!important}
+ #apsan-medical-booking .apsan-medical-logo{grid-column:1!important;width:64px!important;height:62px!important;margin:0!important;justify-self:start!important}
+ #apsan-medical-booking .apsan-medical-brand-copy{grid-column:2!important}
+ #apsan-medical-booking .apsan-medical-brand-divider{grid-column:3!important}
+ #apsan-medical-booking .apsan-medical-service-tag{grid-column:4!important}
+ #apsan-medical-booking .apsan-medical-close{display:none!important}
+}
 </style>
 </body>
 </html>
