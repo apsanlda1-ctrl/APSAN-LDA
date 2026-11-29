@@ -2933,6 +2933,29 @@ body{background-color:#f3f7fb!important;color:#10243e}
 /* End APSAN brand palette */
 
 </style>
+<style id="apsan-ai-homepage-only-style">
+#apsanUniversalAIv2.apsan-ai-hidden{display:none!important}
+</style>
+<script id="apsan-ai-homepage-only">
+(function(){
+ function applyApsanAIVisibility(){
+  var widget=document.getElementById('apsanUniversalAIv2');
+  if(!widget)return;
+  var path=(location.pathname||'/').replace(/\\/+$/,'')||'/';
+  var isHome=path==='/'||/^\\/index\\.(html?|php)$/i.test(path);
+  var booking=document.getElementById('apsan-medical-booking');
+  var bookingOpen=!!(booking&&(booking.classList.contains('open')||booking.classList.contains('active')));
+  widget.classList.toggle('apsan-ai-hidden',!isHome||bookingOpen);
+ }
+ applyApsanAIVisibility();
+ window.addEventListener('pageshow',applyApsanAIVisibility);
+ window.addEventListener('popstate',applyApsanAIVisibility);
+ var booking=document.getElementById('apsan-medical-booking');
+ if(booking&&window.MutationObserver){
+  new MutationObserver(applyApsanAIVisibility).observe(booking,{attributes:true,attributeFilter:['class','aria-hidden']});
+ }
+})();
+</script>
 <div id="apsanUniversalAIv2">
   <div id="apsanAIv2Panel" role="dialog" aria-modal="false" aria-label="APSAN AI">
     <div id="apsanAIv2Head"><div><div class="title">✦ APSAN AI</div><div class="apsan-ai-status">Ligado ao conteúdo desta página e preparado para consultar o conteúdo publicado no site.</div></div><button id="apsanAIv2Close" aria-label="Fechar chat">×</button></div>
