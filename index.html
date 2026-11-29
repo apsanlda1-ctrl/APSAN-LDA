@@ -2250,7 +2250,7 @@ body{background:radial-gradient(circle at 10% 0%,rgba(34,199,232,.08),transparen
  <div class="apsan-medical-panel" role="dialog" aria-modal="true" aria-labelledby="apsanMedicalTitle">
   <button type="button" class="apsan-medical-close" onclick="closeApsanMedicalBooking()" aria-label="Fechar">×</button>
   <header class="apsan-medical-header apsan-medical-hero">
-  <div class="apsan-medical-brandline"><button type="button" class="apsan-medical-menu" aria-label="Menu"><i class="fas fa-bars"></i></button><img class="apsan-medical-logo" src="logo.png" alt="APSAN, LDA"><div class="apsan-medical-brand-copy"><b>APSAN, LDA</b><small>A PRESTADORA DE SERVIÇOS<br>ANGOLA E NAMÍBIA</small></div><span class="apsan-medical-brand-divider"></span><span class="apsan-medical-service-tag"><i class="fas fa-stethoscope"></i><b>Assistência<br>Médica<br>Internacional</b></span></div>
+  <div class="apsan-medical-brandline"><button type="button" class="apsan-medical-menu" aria-label="Menu"><i class="fas fa-bars"></i></button><img class="apsan-medical-logo" src="logo.jpeg?v=20261129" alt="APSAN, LDA — logótipo oficial"><div class="apsan-medical-brand-copy"><b>APSAN, LDA</b><small>A PRESTADORA DE SERVIÇOS<br>ANGOLA E NAMÍBIA</small></div><span class="apsan-medical-brand-divider"></span><span class="apsan-medical-service-tag"><i class="fas fa-stethoscope"></i><b>Assistência<br>Médica<br>Internacional</b></span></div>
   <div class="apsan-medical-hero-main"><div class="apsan-medical-heading"><span class="apsan-medical-eyebrow">CUIDAMOS DE CADA ETAPA DA SUA VIAGEM</span><h2 id="apsanMedicalTitle">Marcar Consulta Médica <em>na Namíbia</em></h2><p>Preencha os seus dados e solicite a marcação. A equipa APSAN acompanhará o seu pedido e entrará em contacto pelo WhatsApp.</p><div class="apsan-medical-benefits"><span><i class="fas fa-shield-alt"></i> Marcação segura</span><span><i class="fas fa-user-friends"></i> Acompanhamento</span><span><i class="fab fa-whatsapp"></i> Apoio via WhatsApp</span></div></div>
    <div class="apsan-medical-doctor-art" aria-hidden="true"><div class="apsan-medical-hospital-bg"></div><div class="apsan-medical-namibia-flag">🇳🇦</div><img class="apsan-medical-doctor-photo" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&amp;fit=crop&amp;w=900&amp;q=90" alt=""></div>
   </div>
@@ -4530,5 +4530,65 @@ body{background:#f5f8fb!important;color:#082b55!important;font-family:Arial,Helv
  #apsan-medical-booking .apsan-medical-step-actions button{min-width:0!important;min-height:52px!important;padding:0 16px!important;border-radius:15px!important;font-size:14px!important}
 }
 </style>
+<style id="apsan-medical-header-clarity-and-doctor-carousel">
+/* Cabeçalho limpo: menu, logótipo e identificação em espaços separados. */
+#apsan-medical-booking .apsan-medical-hero:before{pointer-events:none!important;z-index:0!important;top:118px!important;left:-10%!important;right:32%!important;border-top:5px solid #e8b64a!important;opacity:.9!important}
+#apsan-medical-booking .apsan-medical-brandline{position:relative!important;z-index:5!important;isolation:isolate!important}
+#apsan-medical-booking .apsan-medical-menu{position:relative!important;z-index:6!important;display:flex!important;grid-column:1!important;grid-row:1!important;justify-self:start!important;align-self:center!important;width:32px!important;min-width:32px!important;margin:0!important;padding:0!important;background:transparent!important}
+#apsan-medical-booking .apsan-medical-logo{position:relative!important;z-index:5!important;grid-column:2!important;grid-row:1!important;margin:0!important;justify-self:center!important;align-self:center!important;object-fit:contain!important;background:#fff!important}
+#apsan-medical-booking .apsan-medical-brand-copy{position:relative!important;z-index:5!important;grid-column:3!important;grid-row:1!important;min-width:0!important;overflow:visible!important}
+#apsan-medical-booking .apsan-medical-brand-copy b,#apsan-medical-booking .apsan-medical-brand-copy small{position:relative!important;z-index:5!important;display:block!important;overflow:visible!important;white-space:normal!important}
+#apsan-medical-booking .apsan-medical-brand-divider{grid-column:4!important;grid-row:1!important;position:relative!important;z-index:5!important}
+#apsan-medical-booking .apsan-medical-service-tag{grid-column:5!important;grid-row:1!important;position:relative!important;z-index:5!important;min-width:0!important}
+#apsan-medical-booking .apsan-medical-close{position:absolute!important;z-index:20!important;top:8px!important;right:8px!important}
+#apsan-medical-booking .apsan-medical-doctor-art{overflow:hidden!important}
+#apsan-medical-booking .apsan-medical-doctor-photo{opacity:1;transition:opacity .45s ease,transform .6s ease!important;object-fit:cover!important;object-position:center 15%!important}
+#apsan-medical-booking .apsan-medical-doctor-photo.is-changing{opacity:0;transform:scale(1.025)!important}
+@media(max-width:650px){
+ #apsan-medical-booking .apsan-medical-brandline{grid-template-columns:30px 66px minmax(0,1fr) 2px 86px!important;gap:7px!important;min-height:112px!important;padding:38px 4px 10px 0!important}
+ #apsan-medical-booking .apsan-medical-menu{grid-column:1!important;grid-row:1!important;width:28px!important;min-width:28px!important;font-size:20px!important}
+ #apsan-medical-booking .apsan-medical-logo{grid-column:2!important;grid-row:1!important;width:64px!important;height:62px!important}
+ #apsan-medical-booking .apsan-medical-brand-copy{grid-column:3!important;grid-row:1!important;align-self:center!important}
+ #apsan-medical-booking .apsan-medical-brand-copy b{font-size:clamp(13px,3.5vw,16px)!important;line-height:1.12!important;white-space:nowrap!important}
+ #apsan-medical-booking .apsan-medical-brand-copy small{font-size:6.5px!important;line-height:1.35!important;letter-spacing:0!important}
+ #apsan-medical-booking .apsan-medical-brand-divider{grid-column:4!important;grid-row:1!important;height:48px!important}
+ #apsan-medical-booking .apsan-medical-service-tag{grid-column:5!important;grid-row:1!important;max-width:86px!important;font-size:8px!important;line-height:1.25!important;gap:4px!important}
+ #apsan-medical-booking .apsan-medical-service-tag i{width:31px!important;height:31px!important;flex:0 0 31px!important;font-size:15px!important}
+ #apsan-medical-booking .apsan-medical-close{top:7px!important;right:8px!important;width:31px!important;height:31px!important;font-size:19px!important}
+ #apsan-medical-booking .apsan-medical-hero:before{top:145px!important;left:-15%!important;right:28%!important;border-top-width:4px!important}
+}
+</style>
+<script id="apsan-medical-doctor-rotation">
+(function(){
+ const root=document.getElementById('apsan-medical-booking');
+ if(!root||root.dataset.doctorRotation==='ready')return;
+ const img=root.querySelector('.apsan-medical-doctor-photo');
+ if(!img)return;
+ root.dataset.doctorRotation='ready';
+ const portraits=[
+  {src:'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=900&q=85',alt:'Médica em ambiente clínico'},
+  {src:'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=85',alt:'Médico em ambiente clínico'},
+  {src:'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=900&q=85',alt:'Profissional de saúde'},
+  {src:'https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=900&q=85',alt:'Médica em atendimento'},
+  {src:'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=900&q=85',alt:'Médico em ambiente hospitalar'}
+ ];
+ let current=0,busy=false;
+ portraits.forEach(item=>{const preload=new Image();preload.src=item.src;});
+ function rotate(){
+  if(busy||!root.classList.contains('open'))return;
+  busy=true;
+  const next=(current+1)%portraits.length;
+  img.classList.add('is-changing');
+  setTimeout(()=>{
+   img.src=portraits[next].src;
+   img.alt=portraits[next].alt;
+   current=next;
+   requestAnimationFrame(()=>img.classList.remove('is-changing'));
+   setTimeout(()=>busy=false,500);
+  },350);
+ }
+ setInterval(rotate,2800);
+})();
+</script>
 </body>
 </html>
