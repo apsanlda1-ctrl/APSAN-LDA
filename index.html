@@ -2251,10 +2251,10 @@ body{background:radial-gradient(circle at 10% 0%,rgba(34,199,232,.08),transparen
   <button type="button" class="apsan-medical-close" onclick="closeApsanMedicalBooking()" aria-label="Fechar">×</button>
   <header class="apsan-medical-header apsan-medical-hero">
   <div class="apsan-medical-brandline"><button type="button" class="apsan-medical-menu" aria-label="Menu"><i class="fas fa-bars"></i></button><img class="apsan-medical-logo" src="logo.jpeg?v=20261129" alt="APSAN, LDA — logótipo oficial"><div class="apsan-medical-brand-copy"><b>APSAN, LDA</b><small>A PRESTADORA DE SERVIÇOS<br>ANGOLA E NAMÍBIA</small></div><span class="apsan-medical-brand-divider"></span><span class="apsan-medical-service-tag"><i class="fas fa-stethoscope"></i><b>Assistência<br>Médica<br>Internacional</b></span></div>
-  <div class="apsan-medical-hero-main"><div class="apsan-medical-heading"><span class="apsan-medical-eyebrow">CUIDAMOS DE CADA ETAPA DA SUA VIAGEM</span><h2 id="apsanMedicalTitle">Marcar Consulta Médica <em>na Namíbia</em></h2><p>Preencha os seus dados e solicite a marcação. A equipa APSAN acompanhará o seu pedido e entrará em contacto pelo WhatsApp.</p><div class="apsan-medical-benefits"><span><i class="fas fa-shield-alt"></i> Marcação segura</span><span><i class="fas fa-user-friends"></i> Acompanhamento</span><span><i class="fab fa-whatsapp"></i> Apoio via WhatsApp</span></div></div>
-   <div class="apsan-medical-doctor-art" aria-hidden="true"><div class="apsan-medical-hospital-bg"></div><div class="apsan-medical-namibia-flag">🇳🇦</div><img class="apsan-medical-doctor-photo" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&amp;fit=crop&amp;w=900&amp;q=90" alt=""></div>
+  <div class="apsan-medical-hero-main"><div class="apsan-medical-heading"><span class="apsan-medical-eyebrow">CUIDAMOS DE CADA ETAPA DA SUA VIAGEM</span><h2 id="apsanMedicalTitle">Marcar Consulta Médica <em>na Namíbia</em></h2><p>Preencha os seus dados. A equipa APSAN tratará do agendamento e entrará em contacto consigo pelo WhatsApp.</p></div>
+   <div class="apsan-medical-doctor-art" aria-hidden="true"><div class="apsan-medical-hospital-bg"></div><img class="apsan-medical-doctor-photo" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&amp;fit=crop&amp;w=900&amp;q=90" alt=""></div>
   </div>
-  <div class="apsan-medical-ribbon"><span><i class="fas fa-check-circle"></i> Atendimento personalizado</span><span><i class="fas fa-file-medical"></i> Gestão da documentação</span><span><i class="fas fa-headset"></i> Suporte ao paciente</span><span><i class="fas fa-calendar-check"></i> Agendamento antecipado</span></div><a class="apsan-medical-quick-whatsapp" href="https://wa.me/244944403093?text=Ol%C3%A1%2C%20pretendo%20obter%20apoio%20para%20marcar%20uma%20consulta%20m%C3%A9dica%20na%20Nam%C3%ADbia." target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Precisa de ajuda? Fale connosco</a>
+  
  </header>
   <div class="apsan-medical-steps"><span class="active">1 <small>Dados do paciente</small></span><i></i><span>2 <small>Consulta e documentos</small></span><i></i><span>3 <small>Envio do pedido</small></span></div><div class="apsan-medical-booking-tip"><i class="fas fa-info-circle"></i><span><b>Planeie com antecedência:</b> recomendamos solicitar a marcação pelo menos 7 dias antes da data pretendida.</span></div>
   <form id="apsanMedicalForm" class="apsan-medical-form">
@@ -4590,5 +4590,17 @@ body{background:#f5f8fb!important;color:#082b55!important;font-family:Arial,Helv
  setInterval(rotate,2800);
 })();
 </script>
+<style id="apsan-medical-clean-hero">
+#apsan-medical-booking .apsan-medical-hero-main{align-items:center!important;padding:24px 0 30px!important;gap:24px!important}
+#apsan-medical-booking .apsan-medical-heading p{max-width:390px!important;font-size:17px!important;line-height:1.55!important;margin-top:15px!important}
+#apsan-medical-booking .apsan-medical-doctor-art{min-height:310px!important}
+#apsan-medical-booking .apsan-medical-doctor-photo{height:100%!important;bottom:0!important;object-fit:cover!important}
+#apsan-medical-booking .apsan-medical-hero:before{pointer-events:none!important}
+@media(max-width:650px){
+ #apsan-medical-booking .apsan-medical-hero-main{gap:12px!important;padding:18px 0 24px!important}
+ #apsan-medical-booking .apsan-medical-heading p{font-size:14px!important;line-height:1.48!important;margin-top:12px!important}
+ #apsan-medical-booking .apsan-medical-doctor-art{min-height:250px!important}
+}
+</style>
 </body>
 </html>
