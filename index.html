@@ -4157,5 +4157,93 @@ body{background:#f5f8fb!important;color:#082b55!important;font-family:Arial,Helv
 })();
 </script>
 
+
+<style id="apsan-medical-reference-final">
+/* Final layout: closely follows the supplied APSAN medical-booking reference */
+#apsan-medical-booking.apsan-medical-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:0;background:rgba(3,20,48,.78)}
+#apsan-medical-booking.apsan-medical-overlay.active{display:flex}
+#apsan-medical-booking .apsan-medical-panel{position:relative;width:min(100%,1050px);max-height:100dvh;overflow-y:auto;border-radius:0;background:#f4f8ff;box-shadow:0 20px 70px #001b3e55}
+#apsan-medical-booking .apsan-medical-close{z-index:20;top:14px;right:16px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:#07356e;font-size:30px;line-height:1;box-shadow:0 4px 16px #001b3e25}
+#apsan-medical-booking .apsan-medical-hero{padding:12px 38px 0!important;background:linear-gradient(110deg,#06285d 0%,#063b79 55%,#087cc4 100%)!important;overflow:hidden}
+#apsan-medical-booking .apsan-medical-hero:before{content:"";position:absolute;z-index:0;inset:0;width:auto;height:auto;border:0;border-radius:0;right:0;top:0;box-shadow:none;background:radial-gradient(circle at 78% 30%,#42b6f033,transparent 42%),linear-gradient(135deg,transparent 55%,#ffffff0b 55%);pointer-events:none}
+#apsan-medical-booking .apsan-medical-brandline{display:flex;align-items:center;gap:14px;min-height:110px;padding:0 54px 12px 0!important;border-bottom:2px solid #ffffffaa;position:relative;z-index:2}
+#apsan-medical-booking .apsan-medical-menu{flex:0 0 42px;padding:0;background:none;border:0;color:#fff;font-size:28px}
+#apsan-medical-booking .apsan-medical-logo{width:145px;height:92px;object-fit:contain;background:transparent}
+#apsan-medical-booking .apsan-medical-brand-copy{display:flex;flex-direction:column;align-items:center;gap:3px;color:#fff;min-width:0}
+#apsan-medical-booking .apsan-medical-brand-copy b{font-size:clamp(20px,3vw,34px);font-weight:900;font-style:italic;white-space:nowrap;letter-spacing:-.5px}
+#apsan-medical-booking .apsan-medical-brand-copy small{font-size:11px;line-height:1.35;letter-spacing:.7px;font-weight:800;text-align:center}
+#apsan-medical-booking .apsan-medical-brand-divider{width:3px;height:78px;flex:0 0 3px;background:#fff;margin:0 18px 0 auto}
+#apsan-medical-booking .apsan-medical-service-tag{margin:0;max-width:250px;display:flex;align-items:center;gap:15px;color:#fff;font-size:18px;line-height:1.2;letter-spacing:0}
+#apsan-medical-booking .apsan-medical-service-tag i{width:76px;height:76px;display:grid;place-items:center;border:3px solid #fff;border-radius:50%;font-size:37px}
+#apsan-medical-booking .apsan-medical-service-tag b{font-weight:800}
+#apsan-medical-booking .apsan-medical-hero-main{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:12px;min-height:365px;padding:22px 0 25px}
+#apsan-medical-booking .apsan-medical-heading{position:relative;z-index:3}
+#apsan-medical-booking .apsan-medical-eyebrow{display:none}
+#apsan-medical-booking .apsan-medical-heading h2{max-width:520px;margin:0 0 22px;font-size:clamp(34px,5vw,54px);line-height:1.08;font-weight:900;color:#fff}
+#apsan-medical-booking .apsan-medical-heading h2 em{display:block;color:#08c9f3;font-style:normal}
+#apsan-medical-booking .apsan-medical-heading p{max-width:440px;font-size:18px;line-height:1.42;color:#fff}
+#apsan-medical-booking .apsan-medical-benefits{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+#apsan-medical-booking .apsan-medical-benefits span{padding:8px 11px;border:1px solid #ffffff35;border-radius:30px;background:#ffffff12;color:#fff;font-size:12px}
+#apsan-medical-booking .apsan-medical-doctor-art{position:relative;min-height:350px;align-self:stretch;display:block;overflow:hidden}
+#apsan-medical-booking .apsan-medical-hospital-bg{display:none!important}
+#apsan-medical-booking .apsan-medical-doctor-photo{position:absolute;right:-4%;bottom:-4%;width:110%;height:110%;object-fit:cover;object-position:center 15%;border:0;border-radius:0;background:transparent;filter:drop-shadow(0 12px 18px #00152d50);mask-image:linear-gradient(to right,transparent 0%,#000 13%,#000 100%)}
+#apsan-medical-booking .apsan-medical-namibia-flag{z-index:3;left:4%;right:auto;top:22%;font-size:45px}
+#apsan-medical-booking .apsan-medical-ribbon{position:relative;z-index:2;display:flex;justify-content:space-around;gap:12px;margin:0 -38px;padding:18px 24px 24px;background:#06285de8;border-top:1px solid #ffffff30}
+#apsan-medical-booking .apsan-medical-ribbon span{display:flex;align-items:center;gap:12px;color:#fff;font-size:16px;font-weight:800}
+#apsan-medical-booking .apsan-medical-ribbon i{font-size:29px;color:#fff}
+#apsan-medical-booking .apsan-medical-steps{display:flex;align-items:center;justify-content:space-around;gap:12px;padding:25px 32px;background:#f4f8ff;color:#112f5d;border:0}
+#apsan-medical-booking .apsan-medical-steps>span{display:flex;align-items:center;gap:12px;white-space:nowrap;font-size:17px;font-weight:800}
+#apsan-medical-booking .apsan-medical-steps>span:before{content:attr(data-step);display:grid;place-items:center;width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:#9baabd;color:#fff;font-size:20px}
+#apsan-medical-booking .apsan-medical-steps>span.active:before{background:#0875c8}
+#apsan-medical-booking .apsan-medical-steps>span small{font-size:17px;white-space:normal}
+#apsan-medical-booking .apsan-medical-steps>i{height:2px;min-width:16px;flex:1;background:#9ab4d0}
+#apsan-medical-booking .apsan-medical-form{padding:0 32px 30px;background:#f4f8ff}
+#apsan-medical-booking .apsan-medical-section{padding:22px 28px;margin:0 0 18px;border:1px solid #dce7f4;border-radius:27px;background:#fff;box-shadow:0 12px 28px #123e6a12}
+#apsan-medical-booking .apsan-medical-section h3{margin:0 0 20px;padding:12px 16px;border-radius:0;background:#eaf1ff;color:#10366e;font-size:26px}
+#apsan-medical-booking .apsan-medical-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 28px}
+#apsan-medical-booking .apsan-medical-grid label{display:block;min-width:0;color:#102c53;font-size:19px;font-weight:800}
+#apsan-medical-booking .apsan-medical-grid label:first-child,#apsan-medical-booking .apsan-medical-grid label:nth-child(4){grid-column:1/-1}
+#apsan-medical-booking .apsan-medical-grid input,#apsan-medical-booking .apsan-medical-grid select,#apsan-medical-booking .apsan-medical-grid textarea{display:block;width:100%;height:68px;margin-top:8px;padding:0 20px;border:2px solid #cbd3dc;border-radius:18px;background:#fff;color:#24364e;font-size:19px;box-sizing:border-box}
+#apsan-medical-booking .apsan-medical-grid textarea{height:auto;min-height:110px;padding:15px 20px}
+@media(max-width:650px){
+ #apsan-medical-booking .apsan-medical-panel{width:100%;max-height:100dvh}
+ #apsan-medical-booking .apsan-medical-hero{padding:8px 13px 0!important}
+ #apsan-medical-booking .apsan-medical-brandline{min-height:78px;gap:5px;padding:0 40px 8px 0!important}
+ #apsan-medical-booking .apsan-medical-menu{flex-basis:27px;font-size:21px}
+ #apsan-medical-booking .apsan-medical-logo{width:83px;height:65px}
+ #apsan-medical-booking .apsan-medical-brand-copy{gap:2px}
+ #apsan-medical-booking .apsan-medical-brand-copy b{font-size:17px}
+ #apsan-medical-booking .apsan-medical-brand-copy small{font-size:6px;letter-spacing:.1px}
+ #apsan-medical-booking .apsan-medical-brand-divider{height:55px;margin:0 5px 0 auto}
+ #apsan-medical-booking .apsan-medical-service-tag{gap:5px;font-size:10px;max-width:112px}
+ #apsan-medical-booking .apsan-medical-service-tag i{width:42px;height:42px;flex:0 0 42px;border-width:2px;font-size:21px}
+ #apsan-medical-booking .apsan-medical-close{top:11px;right:10px;width:38px;height:38px;font-size:25px}
+ #apsan-medical-booking .apsan-medical-hero-main{grid-template-columns:1.05fr .95fr;min-height:275px;gap:0;padding:18px 0 13px}
+ #apsan-medical-booking .apsan-medical-heading h2{font-size:clamp(26px,7.5vw,36px);line-height:1.08;margin:0 0 17px}
+ #apsan-medical-booking .apsan-medical-heading p{font-size:12px;line-height:1.45}
+ #apsan-medical-booking .apsan-medical-benefits{gap:5px;margin-top:15px}
+ #apsan-medical-booking .apsan-medical-benefits span{font-size:8px;padding:6px 7px}
+ #apsan-medical-booking .apsan-medical-doctor-art{min-height:255px}
+ #apsan-medical-booking .apsan-medical-doctor-photo{width:125%;height:100%;right:-18%;bottom:0;object-position:center 12%;mask-image:linear-gradient(to right,transparent 0%,#000 12%,#000 100%)}
+ #apsan-medical-booking .apsan-medical-namibia-flag{font-size:26px;top:20%;left:0}
+ #apsan-medical-booking .apsan-medical-ribbon{margin:0 -13px;padding:12px 8px 18px;gap:5px}
+ #apsan-medical-booking .apsan-medical-ribbon span{justify-content:center;gap:5px;font-size:8px;line-height:1.2;text-align:center}
+ #apsan-medical-booking .apsan-medical-ribbon i{font-size:17px}
+ #apsan-medical-booking .apsan-medical-steps{padding:18px 9px;gap:5px}
+ #apsan-medical-booking .apsan-medical-steps>span{gap:5px;white-space:normal;font-size:10px;line-height:1.15}
+ #apsan-medical-booking .apsan-medical-steps>span:before{width:34px;height:34px;flex-basis:34px;font-size:15px}
+ #apsan-medical-booking .apsan-medical-steps>span small{font-size:10px;line-height:1.2}
+ #apsan-medical-booking .apsan-medical-steps>i{min-width:5px}
+ #apsan-medical-booking .apsan-medical-form{padding:0 10px 18px}
+ #apsan-medical-booking .apsan-medical-section{padding:12px;margin-bottom:12px;border-radius:20px}
+ #apsan-medical-booking .apsan-medical-section h3{font-size:18px;padding:10px 12px;margin-bottom:16px}
+ #apsan-medical-booking .apsan-medical-grid{grid-template-columns:1fr 1fr;gap:15px 12px}
+ #apsan-medical-booking .apsan-medical-grid label{font-size:14px;line-height:1.3}
+ #apsan-medical-booking .apsan-medical-grid label:first-child,#apsan-medical-booking .apsan-medical-grid label:nth-child(4){grid-column:1/-1}
+ #apsan-medical-booking .apsan-medical-grid input,#apsan-medical-booking .apsan-medical-grid select{height:56px;padding:0 13px;font-size:14px;border-radius:15px}
+ #apsan-medical-booking .apsan-medical-grid textarea{min-height:90px;padding:12px;font-size:14px}
+}
+</style>
+
 </body>
 </html>
