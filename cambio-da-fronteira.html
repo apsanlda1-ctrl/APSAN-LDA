@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082d59">
+<title>Câmbio do Dia da Fronteira | APSAN, LDA</title>
+<meta name="description" content="Consulte o câmbio do dia entre o Dólar Namibiano (NAD) e o Kwanza (AOA), disponibilizado pela APSAN, LDA.">
+<link rel="icon" href="https://apsanlda.com/logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{font-family:"Segoe UI",Arial,sans-serif;color:#102b50;background:#f1f6fc}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#f8fbff,#eaf2fb)}
+header{background:#062b59;color:#fff;padding:16px 22px;box-shadow:0 5px 20px #001d3b22}
+.head{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:900;font-size:18px}
+.brand img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:7px;padding:3px}
+.back{color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+main{max-width:1000px;margin:42px auto;padding:0 18px 50px}
+.hero{text-align:center;margin-bottom:28px}
+.kicker{color:#b18424;font-weight:900;letter-spacing:2px;font-size:11px}
+h1{font-size:clamp(28px,5vw,42px);color:#082e63;margin:10px 0}
+.hero p{color:#60758e;font-size:15px;line-height:1.6;margin:0 auto;max-width:650px}
+.panel{background:#fff;border:1px solid #dbe6f3;border-radius:24px;padding:26px;box-shadow:0 18px 50px #0a326015}
+.status{padding:16px;text-align:center;color:#5d7590;font-size:13px;background:#f4f8fd;border-radius:13px}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:18px 0}
+.rate{padding:22px;border-radius:17px;background:#f4f8fe;border:1px solid #dce8f5}
+.rate small{display:block;color:#647b95;font-size:12px}
+.rate strong{display:block;font-size:clamp(22px,4vw,32px);color:#07336d;margin:10px 0;overflow-wrap:anywhere}
+.rate span{font-size:11px;color:#7a8da4}
+.converter{margin-top:20px;background:#082e63;color:white;border-radius:18px;padding:22px}
+.converter h2{font-size:19px;margin:0 0 16px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:12px;font-weight:800;color:#e3edfa}
+input,select{display:block;width:100%;height:49px;margin-top:7px;border:1px solid #cbd9e9;border-radius:11px;padding:0 13px;background:#fff;color:#16375d;font-size:15px}
+.result{margin-top:14px;padding:16px;border-radius:12px;background:#fff;color:#07336d;font-size:22px;font-weight:900;overflow-wrap:anywhere}
+.updated{text-align:center;margin-top:18px;color:#7a8da4;font-size:11px}
+.notice{text-align:center;color:#71849a;font-size:11px;line-height:1.6;margin:20px auto 0;max-width:720px}
+footer{text-align:center;color:#8192a6;font-size:11px;padding:0 15px 28px}
+@media(max-width:600px){header{padding:12px 14px}.brand{font-size:15px}.brand img{width:40px;height:40px}.back{font-size:11px}main{margin:28px auto;padding:0 12px 35px}.panel{padding:15px;border-radius:18px}.rates,.fields{grid-template-columns:1fr}.rate{padding:17px}.converter{padding:16px}.converter h2{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="head"><a class="brand" href="https://apsanlda.com/"><img src="https://apsanlda.com/logo.png" alt="APSAN"><span>APSAN, LDA</span></a><a class="back" href="https://apsanlda.com/"><i class="fas fa-arrow-left"></i> Voltar ao website</a></div></header>
+<main>
+ <section class="hero"><span class="kicker">APSAN · ANGOLA — NAMÍBIA</span><h1>Câmbio do Dia da Fronteira</h1><p>Consulte as taxas de câmbio disponibilizadas pela APSAN e simule a equivalência da troca entre o Dólar Namibiano (NAD) e o Kwanza (AOA).</p></section>
+ <section class="panel">
+  <div class="status" id="exchangeLoading"><i class="fas fa-spinner fa-spin"></i> A consultar o câmbio do dia…</div>
+  <div id="exchangeContent" hidden>
+   <div class="rates">
+    <article class="rate"><small>1 NAD equivale a</small><strong id="nadRate">—</strong><span>Dólar Namibiano → Kwanza</span></article>
+    <article class="rate"><small>1 Kwanza equivale a</small><strong id="kzRate">—</strong><span>Kwanza → Dólar Namibiano</span></article>
+   </div>
+   <section class="converter"><h2><i class="fas fa-calculator"></i> Simulador de conversão</h2><div class="fields">
+    <label>Valor a converter<input id="amount" type="number" min="0" step="any" value="100" placeholder="Introduza o valor"></label>
+    <label>Direcção da troca<select id="direction"><option value="nad">NAD → Kwanza (AOA)</option><option value="kz">Kwanza (AOA) → NAD</option></select></label>
+   </div><div class="result" id="result">—</div></section>
+   <div class="updated" id="updated"></div>
+  </div>
+ </section>
+ <p class="notice">As taxas apresentadas são definidas e actualizadas pela APSAN, LDA. A simulação é indicativa e utiliza exclusivamente os valores publicados para o câmbio do dia.</p>
+</main>
+<footer>© APSAN, LDA · Soluções Integradas entre Angola e Namíbia</footer>
+<script type="module">
+import {getApps,initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {getDatabase,ref,onValue} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+const cfg={apiKey:"AIzaSyBe28uhKKzOycocioX0YyyUZ0jmODDAnCM",authDomain:"apsan-web-manegment.firebaseapp.com",databaseURL:"https://apsan-web-manegment-default-rtdb.firebaseio.com",projectId:"apsan-web-manegment",storageBucket:"apsan-web-manegment.firebasestorage.app",messagingSenderId:"1026894206568",appId:"1:1026894206568:web:a8896e7caf7f14d6118ddd"};
+const app=getApps().find(x=>x.name==="apsan-exchange-page")||initializeApp(cfg,"apsan-exchange-page");
+const db=getDatabase(app),$=id=>document.getElementById(id);let rates=null;
+const money=(n,c)=>new Intl.NumberFormat("pt-AO",{maximumFractionDigits:2}).format(n)+" "+c;
+function calc(){const n=Number($("amount").value),d=$("direction").value;if(!rates||!Number.isFinite(n)||n<0){$("result").textContent="Introduza um valor válido.";return;}const rate=d==="nad"?Number(rates.nadToKz):Number(rates.kzToNad);$("result").textContent=rate>0?money(n*rate,d==="nad"?"Kz":"NAD"):"Taxa indisponível.";}
+onValue(ref(db,"apsanExchangeRates/current"),snap=>{rates=snap.val();if(!rates||!(Number(rates.nadToKz)>0)||!(Number(rates.kzToNad)>0)){$("exchangeLoading").textContent="O câmbio do dia ainda não foi publicado pela APSAN. Por favor, volte a consultar mais tarde.";return;}$("exchangeLoading").hidden=true;$("exchangeContent").hidden=false;$("nadRate").textContent=money(Number(rates.nadToKz),"Kz");$("kzRate").textContent=money(Number(rates.kzToNad),"NAD");$("updated").textContent="Última actualização: "+(rates.updatedAt?new Date(Number(rates.updatedAt)).toLocaleString("pt-AO"):"");calc();},err=>{$("exchangeLoading").textContent="Não foi possível carregar o câmbio neste momento. Tente novamente mais tarde.";console.error(err);});
+$("amount").addEventListener("input",calc);$("direction").addEventListener("change",calc);
+</script>
+</body></html>
