@@ -2,7 +2,10 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#082b59">
 <title>Câmbio da Fronteira | APSAN, LDA</title>
 <meta name="description" content="Consulte e simule o câmbio diário entre Angola e Namíbia, publicado pela APSAN, LDA.">
@@ -130,6 +133,53 @@ main{padding:0 22px 28px}
  .field input,.field select{font-size:14px;padding:0 7px}
  .result strong{font-size:22px}
 }
+
+/* Ajuste final de proporções: compacto, sem cartões esticados */
+.panel{max-width:960px;margin:0 auto}
+.converter{max-width:900px;margin:20px auto 0}
+.result{height:auto;min-height:110px;max-height:none}
+@media(max-width:700px){
+ main{padding:0 10px 12px}
+ .brand-header{padding:9px 12px 11px;gap:10px}
+ .brand-logo{width:104px;height:54px}
+ .brand-divider{height:46px}
+ .brand-copy h1{font-size:clamp(19px,5vw,25px)}
+ .brand-copy p{font-size:clamp(9px,2.6vw,12px);margin-top:4px}
+ .status-row{padding:8px 3px 8px}
+ .status-pill{font-size:10px;padding:7px 10px}
+ .auto-update{font-size:10px}
+ .panel{padding:12px 10px 11px;border-radius:18px}
+ .section-heading{margin-bottom:9px}
+ .section-heading h2{font-size:20px}
+ .section-heading p{font-size:11px}
+ .rates{gap:8px}
+ .rate{border-radius:13px}
+ .rate-head{min-height:62px;padding:7px 7px;gap:6px}
+ .flag{width:34px;height:34px;flex-basis:34px}
+ .rate-head h3{font-size:clamp(13px,3.7vw,17px)}
+ .rate-head p{font-size:clamp(8px,2.2vw,10px)}
+ .rate-body{padding:7px 3px 8px;border-bottom-width:4px}
+ .rate-label{font-size:11px}
+ .rate-value{font-size:clamp(22px,6vw,30px);margin:4px 0}
+ .rate-unit{font-size:7px}
+ .converter{margin:10px auto 0;padding:11px 10px 10px;border-radius:17px}
+ .converter-title{gap:10px;margin-bottom:9px}
+ .calc-icon{width:42px;height:42px;flex-basis:42px;font-size:19px}
+ .converter h2{font-size:clamp(18px,4.8vw,24px)}
+ .fields{gap:8px 9px}
+ .field label{font-size:11px;margin-bottom:4px}
+ .field input,.field select{height:44px;font-size:15px;border-radius:10px;padding:0 9px}
+ .swap-row{gap:9px}
+ .swap{width:42px;height:42px;flex-basis:42px;font-size:19px}
+ .convert-button{min-height:46px;margin-top:9px;border-radius:13px;font-size:17px}
+ .convert-button i{font-size:18px}
+ .result{margin-top:10px;padding:10px 12px;min-height:72px;border-radius:14px;gap:10px}
+ .result-icon{font-size:31px}
+ .result span{font-size:11px}
+ .result strong{font-size:clamp(22px,6vw,31px)}
+ .updated{font-size:9px!important;margin-top:8px!important}
+}
+
 </style>
 </head>
 <body>
