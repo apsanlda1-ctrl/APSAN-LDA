@@ -4756,7 +4756,7 @@ function paint(){
 $("apsanExchangeLauncher").addEventListener("click",()=>{
  openedAt=Date.now();$("apsanExchangeOverlay").classList.add("open");$("apsanExchangeOverlay").setAttribute("aria-hidden","false");
  $("apsanExchangeLoading").hidden=false;$("apsanExchangeContent").hidden=true;
- if(!listenerReady){listenerReady=true;onValue(ref(db,"apsanExchangeRates/current"),snap=>{rates=snap.val();if($("apsanExchangeOverlay").classList.contains("open"))paint();},err=>{$("apsanExchangeLoading").textContent="Não foi possível consultar o câmbio neste momento. Tente novamente.";console.error("[APSAN exchange]",err);});}
+ if(!listenerReady){listenerReady=true;onValue(ref(db,"apsanExchangeRates/current"),snap=>{rates=snap.val();if($("apsanExchangeOverlay").classList.contains("open")){if(!rates){$("apsanExchangeLoading").textContent="O câmbio do dia ainda não foi publicado pela APSAN."; }else paint();}},err=>{$("apsanExchangeLoading").textContent="Não foi possível consultar o câmbio neste momento. Tente novamente.";console.error("[APSAN exchange]",err);});}
  else if(rates)paint();
 });
 function close(){ $("apsanExchangeOverlay").classList.remove("open");$("apsanExchangeOverlay").setAttribute("aria-hidden","true"); }
