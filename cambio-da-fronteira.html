@@ -184,7 +184,7 @@ main{padding:0 22px 28px}
 </head>
 <body>
 <header class="brand-header">
- <img class="brand-logo" src="logo.png" alt="APSAN, LDA">
+ <img class="brand-logo" src="logo.jpeg?v=20261116" alt="APSAN, LDA">
  <span class="brand-divider"></span>
  <div class="brand-copy">
   <h1>Câmbio da <span>Fronteira</span></h1>
@@ -207,7 +207,7 @@ main{padding:0 22px 28px}
    <section class="converter" id="simulador" aria-label="Simulador de conversão">
     <div class="converter-title"><div class="calc-icon"><i class="fa-solid fa-calculator"></i></div><h2>Simule a sua conversão</h2></div>
     <div class="fields">
-     <div class="field"><label for="amount">Valor a converter</label><input id="amount" type="text" inputmode="decimal" autocomplete="off" value="100 000,00" placeholder="Introduza o valor"></div>
+     <div class="field"><label for="amount">Valor a converter</label><input id="amount" type="text" inputmode="decimal" autocomplete="off" value="0,00" placeholder="0,00"></div>
      <div class="field"><label for="direction">De</label><select id="direction"><option value="kz">🇦🇴 AOA</option><option value="nad">🇳🇦 NAD</option></select></div>
      <div class="swap-row"><span class="swap-line"></span><button class="swap" id="swapButton" type="button" aria-label="Inverter moedas"><i class="fa-solid fa-up-down"></i></button><span class="swap-line"></span></div>
      <div class="field field-to"><label for="targetCurrency">Para</label><select id="targetCurrency" disabled><option value="nad">🇳🇦 NAD</option><option value="kz">🇦🇴 AOA</option></select></div>
@@ -235,7 +235,8 @@ function parseAmount(value){
  else if(/\.\d{3}$/.test(s)){s=s.replace(".","");}
  return Number(s);
 }
-function formatInput(){const input=byId("amount"),n=parseAmount(input.value);if(Number.isFinite(n))input.value=numberFormat.format(n);}
+function formatInput(){const input=byId("amount"),raw=input.value.trim(),n=parseAmount(raw);if(raw===""||!Number.isFinite(n)){input.value="0,00";return;}input.value=numberFormat.format(n);}
+byId("amount").addEventListener("focus",()=>{if(parseAmount(byId("amount").value)===0)byId("amount").select();});
 function syncDirection(shouldCalculate=false){
  const direction=byId("direction").value;
  byId("targetCurrency").value=direction==="nad"?"kz":"nad";
