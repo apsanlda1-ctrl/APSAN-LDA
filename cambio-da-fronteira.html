@@ -3,73 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#082d59">
+<meta name="theme-color" content="#082b59">
 <title>Câmbio do Dia da Fronteira | APSAN, LDA</title>
-<meta name="description" content="Consulte o câmbio do dia entre o Dólar Namibiano (NAD) e o Kwanza (AOA), disponibilizado pela APSAN, LDA.">
+<meta name="description" content="Consulte o câmbio actualizado entre o Dólar Namibiano (NAD) e o Kwanza (AOA), publicado pela APSAN, LDA.">
 <link rel="icon" href="https://apsanlda.com/logo.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{font-family:"Segoe UI",Arial,sans-serif;color:#102b50;background:#f1f6fc}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(145deg,#f8fbff,#eaf2fb)}
-header{background:#062b59;color:#fff;padding:16px 22px;box-shadow:0 5px 20px #001d3b22}
-.head{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:900;font-size:18px}
-.brand img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:7px;padding:3px}
-.back{color:#fff;text-decoration:none;font-size:13px;font-weight:700}
-main{max-width:1000px;margin:42px auto;padding:0 18px 50px}
-.hero{text-align:center;margin-bottom:28px}
-.kicker{color:#b18424;font-weight:900;letter-spacing:2px;font-size:11px}
-h1{font-size:clamp(28px,5vw,42px);color:#082e63;margin:10px 0}
-.hero p{color:#60758e;font-size:15px;line-height:1.6;margin:0 auto;max-width:650px}
-.panel{background:#fff;border:1px solid #dbe6f3;border-radius:24px;padding:26px;box-shadow:0 18px 50px #0a326015}
-.status{padding:16px;text-align:center;color:#5d7590;font-size:13px;background:#f4f8fd;border-radius:13px}
-.rates{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:18px 0}
-.rate{padding:22px;border-radius:17px;background:#f4f8fe;border:1px solid #dce8f5}
-.rate small{display:block;color:#647b95;font-size:12px}
-.rate strong{display:block;font-size:clamp(22px,4vw,32px);color:#07336d;margin:10px 0;overflow-wrap:anywhere}
-.rate span{font-size:11px;color:#7a8da4}
-.converter{margin-top:20px;background:#082e63;color:white;border-radius:18px;padding:22px}
-.converter h2{font-size:19px;margin:0 0 16px}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label{font-size:12px;font-weight:800;color:#e3edfa}
-input,select{display:block;width:100%;height:49px;margin-top:7px;border:1px solid #cbd9e9;border-radius:11px;padding:0 13px;background:#fff;color:#16375d;font-size:15px}
-.result{margin-top:14px;padding:16px;border-radius:12px;background:#fff;color:#07336d;font-size:22px;font-weight:900;overflow-wrap:anywhere}
-.updated{text-align:center;margin-top:18px;color:#7a8da4;font-size:11px}
-.notice{text-align:center;color:#71849a;font-size:11px;line-height:1.6;margin:20px auto 0;max-width:720px}
-footer{text-align:center;color:#8192a6;font-size:11px;padding:0 15px 28px}
-@media(max-width:600px){header{padding:12px 14px}.brand{font-size:15px}.brand img{width:40px;height:40px}.back{font-size:11px}main{margin:28px auto;padding:0 12px 35px}.panel{padding:15px;border-radius:18px}.rates,.fields{grid-template-columns:1fr}.rate{padding:17px}.converter{padding:16px}.converter h2{font-size:17px}}
+:root{--navy:#082b59;--blue:#0b4385;--gold:#d4a63d;--ink:#173454;--muted:#71849b;--line:#dce6f1;--paper:#f3f7fc;font-family:"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:#f3f7fc}
+a{color:inherit}.topline{background:#041e40;color:#e8f1fc;font-size:11px;padding:9px 20px}.topline-inner,.nav-inner,.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.topline-inner{display:flex;justify-content:space-between;gap:15px;align-items:center}.topline a{color:#fff;text-decoration:none}
+header{background:#fff;box-shadow:0 5px 22px #0b2e5510;position:relative;z-index:2}.nav-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--navy);font-weight:900;letter-spacing:.3px}.brand img{width:54px;height:54px;object-fit:contain}.brand small{display:block;font-size:9px;color:#71849b;letter-spacing:1.5px;margin-top:3px}.nav-links{display:flex;align-items:center;gap:26px;font-size:13px;font-weight:700}.nav-links a{text-decoration:none;color:#35516f}.nav-links a.active{color:var(--blue);position:relative}.nav-links a.active:after{content:"";height:3px;position:absolute;left:0;right:0;bottom:-31px;background:var(--gold);border-radius:4px}.nav-cta{background:var(--navy);color:white!important;padding:12px 17px;border-radius:8px}
+.hero{background:linear-gradient(110deg,#062957f2,#0a4785e8),radial-gradient(circle at 80% 30%,#3c78b5,transparent 45%);color:#fff;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:520px;height:520px;border:1px solid #ffffff18;border-radius:50%;right:-110px;top:-260px;box-shadow:0 0 0 45px #ffffff08,0 0 0 90px #ffffff06}.hero-inner{width:min(1160px,calc(100% - 40px));margin:auto;padding:68px 0 72px;position:relative;z-index:1}.eyebrow{font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:#f0c96f;font-weight:900}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.08;max-width:720px;margin:16px 0}.hero p{font-size:15px;line-height:1.75;color:#d9e7f6;max-width:650px;margin:0}.route{display:flex;align-items:center;gap:12px;margin-top:28px;font-size:12px;font-weight:700;color:#fff}.route .point{display:flex;align-items:center;gap:7px}.route i{color:#f0c96f}.route .line{width:48px;border-top:1px dashed #b8cce3}
+main{padding:0 0 54px}.content{width:min(1060px,calc(100% - 40px));margin:-28px auto 0;position:relative;z-index:1}.panel{background:#fff;border:1px solid #e0e8f1;border-radius:18px;box-shadow:0 18px 50px #082b5917;padding:28px}.section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;margin-bottom:18px}.section-heading h2{font-size:21px;color:var(--navy);margin:0}.section-heading p{font-size:12px;color:var(--muted);margin:6px 0 0}.live{font-size:10px;font-weight:800;color:#28764e;background:#eaf7ef;border-radius:30px;padding:8px 11px;white-space:nowrap}.live i{font-size:8px;margin-right:5px}
+.loading{padding:22px;text-align:center;color:#617994;background:#f4f8fc;border-radius:12px;font-size:13px}.rates{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rate{border:1px solid #dce7f3;border-radius:14px;padding:22px;background:linear-gradient(145deg,#f8fbff,#edf4fc);position:relative;overflow:hidden}.rate:after{content:"";position:absolute;width:110px;height:110px;border:17px solid #0c4b8c08;border-radius:50%;right:-25px;bottom:-45px}.rate-top{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#627b96;font-size:12px;font-weight:700}.currency{background:#fff;border:1px solid #dce6f1;color:var(--navy);padding:6px 9px;border-radius:7px;font-size:10px;font-weight:900}.rate strong{display:block;font-size:clamp(27px,4vw,38px);color:#07356f;margin:17px 0 7px;letter-spacing:-.8px;overflow-wrap:anywhere}.rate-foot{font-size:11px;color:#8192a6}.converter{margin-top:22px;background:var(--navy);color:white;border-radius:15px;padding:24px}.converter-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}.calc-icon{width:42px;height:42px;border-radius:11px;background:#ffffff18;display:grid;place-items:center;color:#f0c96f;font-size:18px}.converter h3{font-size:18px;margin:0}.converter-head p{margin:4px 0 0;font-size:11px;color:#c3d4e8}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field label{display:block;font-size:11px;color:#dce8f6;font-weight:800;margin-bottom:7px}.field input,.field select{width:100%;height:48px;border:1px solid #d2dfed;border-radius:9px;padding:0 13px;background:#fff;color:#173454;font-size:15px;outline:none}.field input:focus,.field select:focus{box-shadow:0 0 0 3px #8db9e755}.result{margin-top:14px;padding:15px 17px;border-radius:10px;background:#fff;color:#08366f;display:flex;justify-content:space-between;align-items:center;gap:15px}.result small{font-size:11px;color:#72869d;font-weight:700}.result strong{font-size:clamp(19px,3vw,25px);overflow-wrap:anywhere;text-align:right}.updated{font-size:11px;color:#8797a9;text-align:center;margin-top:18px}.updated i{margin-right:5px;color:#b18a32}
+.info-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin-top:18px}.info-card{background:#fff;border:1px solid #e0e8f1;border-radius:14px;padding:21px}.info-card h3{font-size:15px;color:var(--navy);margin:0 0 10px}.info-card p{font-size:12px;color:#6e8299;line-height:1.7;margin:0}.info-card .whatsapp{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:#eaf7ef;color:#217346;text-decoration:none;padding:10px 13px;border-radius:8px;font-size:11px;font-weight:800}.notice{font-size:10px;color:#8494a6;line-height:1.65;text-align:center;max-width:820px;margin:22px auto 0}
+footer{background:#061f43;color:#d5e1ef;padding:30px 20px}.footer-inner{width:min(1160px,100%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-brand{font-weight:900;font-size:14px}.footer-brand small{display:block;font-size:10px;font-weight:400;color:#9db1c9;margin-top:5px}.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:11px}.footer-links a{color:#d5e1ef;text-decoration:none}
+@media(max-width:720px){.topline-inner{justify-content:center;text-align:center}.topline-inner span:last-child{display:none}.nav-inner{min-height:70px}.nav-links{gap:12px;font-size:11px}.nav-links a:not(.active):not(.nav-cta){display:none}.nav-links a.active:after{bottom:-26px}.nav-cta{padding:10px 12px}.brand img{width:46px;height:46px}.hero-inner{padding:52px 0 58px}.content{margin-top:-22px}.panel{padding:19px}.section-heading{align-items:flex-start;flex-direction:column}.rates{gap:10px}.rate{padding:16px}.rate strong{font-size:25px}.info-grid{grid-template-columns:1fr}.footer-inner{align-items:flex-start;flex-direction:column}}
+@media(max-width:460px){.topline-inner,.nav-inner,.hero-inner,.content{width:calc(100% - 26px)}.nav-links{gap:8px}.nav-cta{font-size:10px}.brand{font-size:13px}.brand small{font-size:8px}.hero h1{font-size:33px}.hero p{font-size:13px}.rates{grid-template-columns:1fr}.rate strong{font-size:30px}.fields{grid-template-columns:1fr}.converter{padding:17px}.result{align-items:flex-start;flex-direction:column}.result strong{text-align:left}.footer-links{gap:12px}}
 </style>
 </head>
 <body>
-<header><div class="head"><a class="brand" href="https://apsanlda.com/"><img src="https://apsanlda.com/logo.png" alt="APSAN"><span>APSAN, LDA</span></a><a class="back" href="https://apsanlda.com/"><i class="fas fa-arrow-left"></i> Voltar ao website</a></div></header>
-<main>
- <section class="hero"><span class="kicker">APSAN · ANGOLA — NAMÍBIA</span><h1>Câmbio do Dia da Fronteira</h1><p>Consulte as taxas de câmbio disponibilizadas pela APSAN e simule a equivalência da troca entre o Dólar Namibiano (NAD) e o Kwanza (AOA).</p></section>
- <section class="panel">
-  <div class="status" id="exchangeLoading"><i class="fas fa-spinner fa-spin"></i> A consultar o câmbio do dia…</div>
-  <div id="exchangeContent" hidden>
-   <div class="rates">
-    <article class="rate"><small>1 NAD equivale a</small><strong id="nadRate">—</strong><span>Dólar Namibiano → Kwanza</span></article>
-    <article class="rate"><small>1 Kwanza equivale a</small><strong id="kzRate">—</strong><span>Kwanza → Dólar Namibiano</span></article>
-   </div>
-   <section class="converter"><h2><i class="fas fa-calculator"></i> Simulador de conversão</h2><div class="fields">
-    <label>Valor a converter<input id="amount" type="number" min="0" step="any" value="100" placeholder="Introduza o valor"></label>
-    <label>Direcção da troca<select id="direction"><option value="nad">NAD → Kwanza (AOA)</option><option value="kz">Kwanza (AOA) → NAD</option></select></label>
-   </div><div class="result" id="result">—</div></section>
-   <div class="updated" id="updated"></div>
-  </div>
- </section>
- <p class="notice">As taxas apresentadas são definidas e actualizadas pela APSAN, LDA. A simulação é indicativa e utiliza exclusivamente os valores publicados para o câmbio do dia.</p>
-</main>
-<footer>© APSAN, LDA · Soluções Integradas entre Angola e Namíbia</footer>
+<div class="topline"><div class="topline-inner"><span><i class="fas fa-location-dot"></i> Santa Clara, Namacunde · Cunene</span><span><i class="fas fa-globe-africa"></i> A ligar Angola e Namíbia</span></div></div>
+<header><div class="nav-inner">
+<a class="brand" href="https://apsanlda.com/"><img src="https://apsanlda.com/logo.png" alt="Logotipo APSAN, LDA"><span>APSAN, LDA<small>SOLUÇÕES INTEGRADAS</small></span></a>
+<nav class="nav-links" aria-label="Navegação principal"><a href="https://apsanlda.com/">Página inicial</a><a class="active" href="cambio-da-fronteira.html">Câmbio do Dia</a><a class="nav-cta" href="https://apsanlda.com/"><i class="fas fa-arrow-left"></i> Website oficial</a></nav>
+</div></header>
+<section class="hero"><div class="hero-inner"><div class="eyebrow">APSAN · ANGOLA — NAMÍBIA</div><h1>Câmbio do Dia<br>da Fronteira</h1><p>Acompanhe as taxas de câmbio publicadas pela APSAN, LDA. Consulte os valores actualizados e faça uma simulação rápida entre o Dólar Namibiano e o Kwanza.</p><div class="route"><span class="point"><i class="fas fa-map-marker-alt"></i> Santa Clara · Angola</span><span class="line"></span><span class="point"><i class="fas fa-map-marker-alt"></i> Oshikango · Namíbia</span></div></div></section>
+<main><div class="content">
+<section class="panel" aria-labelledby="ratesTitle">
+<div class="section-heading"><div><h2 id="ratesTitle">Taxas de câmbio de hoje</h2><p>Valores oficiais publicados pela APSAN para consulta.</p></div><span class="live"><i class="fas fa-circle"></i> ACTUALIZAÇÃO EM TEMPO REAL</span></div>
+<div class="loading" id="exchangeLoading"><i class="fas fa-spinner fa-spin"></i> A consultar o câmbio do dia…</div>
+<div id="exchangeContent" hidden>
+<div class="rates">
+<article class="rate"><div class="rate-top"><span>Quando entrega NAD e recebe Kwanza</span><span class="currency">NAD → KZ</span></div><strong id="nadRate">—</strong><div class="rate-foot">Por cada 1 Dólar Namibiano (NAD)</div></article>
+<article class="rate"><div class="rate-top"><span>Quando entrega Kwanza e recebe NAD</span><span class="currency">KZ → NAD</span></div><strong id="kzRate">—</strong><div class="rate-foot">Por cada 1 Kwanza (AOA)</div></article>
+</div>
+<section class="converter" aria-label="Simulador de conversão">
+<div class="converter-head"><div class="calc-icon"><i class="fas fa-calculator"></i></div><div><h3>Simulador de câmbio</h3><p>Introduza o valor e escolha o sentido da conversão.</p></div></div>
+<div class="fields">
+<div class="field"><label for="amount">VALOR A CONVERTER</label><input id="amount" type="number" min="0" step="any" value="100" placeholder="Ex.: 100"></div>
+<div class="field"><label for="direction">DIRECÇÃO DA CONVERSÃO</label><select id="direction"><option value="nad">NAD → Kwanza (AOA)</option><option value="kz">Kwanza (AOA) → NAD</option></select></div>
+</div>
+<div class="result"><small>VALOR ESTIMADO</small><strong id="result">—</strong></div>
+</section>
+<div class="updated" id="updated"><i class="far fa-clock"></i> A aguardar actualização…</div>
+</div>
+</section>
+<div class="info-grid">
+<article class="info-card"><h3><i class="fas fa-circle-info"></i> Informação importante</h3><p>As taxas apresentadas nesta página são actualizadas pela APSAN, LDA. O valor da simulação é indicativo e corresponde aos valores publicados no momento da consulta. Para confirmar uma operação, contacte a nossa equipa.</p></article>
+<article class="info-card"><h3><i class="fas fa-headset"></i> Precisa de ajuda?</h3><p>Fale com a APSAN para esclarecer dúvidas sobre o câmbio e os nossos serviços entre Angola e Namíbia.</p><a class="whatsapp" href="https://wa.me/" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Contactar a APSAN</a></article>
+</div>
+<p class="notice">As taxas são definidas e publicadas pela APSAN, LDA. A página actualiza automaticamente quando um novo câmbio é disponibilizado no sistema de gestão. Os valores apresentados não constituem uma cotação bancária.</p>
+</div></main>
+<footer><div class="footer-inner"><div class="footer-brand">APSAN, LDA<small>Agência de Prestação de Serviços entre Angola e Namíbia</small></div><div class="footer-links"><a href="https://apsanlda.com/">Página inicial</a><a href="https://apsanlda.com/">Serviços</a><a href="cambio-da-fronteira.html">Câmbio do Dia</a></div></div></footer>
 <script type="module">
 import {getApps,initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 import {getDatabase,ref,onValue} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
-const cfg={apiKey:"AIzaSyBe28uhKKzOycocioX0YyyUZ0jmODDAnCM",authDomain:"apsan-web-manegment.firebaseapp.com",databaseURL:"https://apsan-web-manegment-default-rtdb.firebaseio.com",projectId:"apsan-web-manegment",storageBucket:"apsan-web-manegment.firebasestorage.app",messagingSenderId:"1026894206568",appId:"1:1026894206568:web:a8896e7caf7f14d6118ddd"};
-const app=getApps().find(x=>x.name==="apsan-exchange-page")||initializeApp(cfg,"apsan-exchange-page");
-const db=getDatabase(app),$=id=>document.getElementById(id);let rates=null;
-const money=(n,c)=>new Intl.NumberFormat("pt-AO",{maximumFractionDigits:2}).format(n)+" "+c;
-function calc(){const n=Number($("amount").value),d=$("direction").value;if(!rates||!Number.isFinite(n)||n<0){$("result").textContent="Introduza um valor válido.";return;}const rate=d==="nad"?Number(rates.nadToKz):Number(rates.kzToNad);$("result").textContent=rate>0?money(n*rate,d==="nad"?"Kz":"NAD"):"Taxa indisponível.";}
-onValue(ref(db,"apsanExchangeRates/current"),snap=>{rates=snap.val();if(!rates||!(Number(rates.nadToKz)>0)||!(Number(rates.kzToNad)>0)){$("exchangeLoading").textContent="O câmbio do dia ainda não foi publicado pela APSAN. Por favor, volte a consultar mais tarde.";return;}$("exchangeLoading").hidden=true;$("exchangeContent").hidden=false;$("nadRate").textContent=money(Number(rates.nadToKz),"Kz");$("kzRate").textContent=money(Number(rates.kzToNad),"NAD");$("updated").textContent="Última actualização: "+(rates.updatedAt?new Date(Number(rates.updatedAt)).toLocaleString("pt-AO"):"");calc();},err=>{$("exchangeLoading").textContent="Não foi possível carregar o câmbio neste momento. Tente novamente mais tarde.";console.error(err);});
-$("amount").addEventListener("input",calc);$("direction").addEventListener("change",calc);
+const firebaseConfig={apiKey:"AIzaSyBe28uhKKzOycocioX0YyyUZ0jmODDAnCM",authDomain:"apsan-web-manegment.firebaseapp.com",databaseURL:"https://apsan-web-manegment-default-rtdb.firebaseio.com",projectId:"apsan-web-manegment",storageBucket:"apsan-web-manegment.firebasestorage.app",messagingSenderId:"1026894206568",appId:"1:1026894206568:web:a8896e7caf7f14d6118ddd"};
+const app=getApps().find(item=>item.name==="apsan-exchange-page")||initializeApp(firebaseConfig,"apsan-exchange-page");
+const db=getDatabase(app),byId=id=>document.getElementById(id);let currentRates=null;
+const formatMoney=(value,currency)=>new Intl.NumberFormat("pt-AO",{maximumFractionDigits:2}).format(value)+" "+currency;
+function calculate(){const amount=Number(byId("amount").value),direction=byId("direction").value;if(!currentRates||byId("amount").value.trim()===""||!Number.isFinite(amount)||amount<0){byId("result").textContent="Introduza um valor válido";return;}const rate=direction==="nad"?Number(currentRates.nadToKz):Number(currentRates.kzToNad);byId("result").textContent=rate>0?formatMoney(amount*rate,direction==="nad"?"Kz":"NAD"):"Taxa indisponível";}
+onValue(ref(db,"apsanExchangeRates/current"),snapshot=>{currentRates=snapshot.val();if(!currentRates||!(Number(currentRates.nadToKz)>0)||!(Number(currentRates.kzToNad)>0)){byId("exchangeLoading").innerHTML='<i class="fas fa-circle-info"></i> O câmbio do dia ainda não foi publicado. Por favor, volte a consultar mais tarde.';byId("exchangeContent").hidden=true;return;}byId("exchangeLoading").hidden=true;byId("exchangeContent").hidden=false;byId("nadRate").textContent=formatMoney(Number(currentRates.nadToKz),"Kz");byId("kzRate").textContent=formatMoney(Number(currentRates.kzToNad),"NAD");const updated=currentRates.updatedAt?new Date(Number(currentRates.updatedAt)).toLocaleString("pt-AO"):"";byId("updated").innerHTML='<i class="far fa-clock"></i> Última actualização: '+(updated||"Não indicada");calculate();},error=>{byId("exchangeLoading").textContent="Não foi possível carregar o câmbio neste momento. Tente novamente mais tarde.";console.error("Falha ao consultar câmbio:",error);});
+byId("amount").addEventListener("input",calculate);byId("direction").addEventListener("change",calculate);
 </script>
-</body></html>
+</body>
+</html>
