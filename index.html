@@ -2135,6 +2135,15 @@ body{background:radial-gradient(circle at 10% 0%,rgba(34,199,232,.08),transparen
  #home .apsan-hospital-slider>.apsan-hospital-slide img{height:100%!important;max-height:none!important}
 }
 </style>
+
+<style id="apsan-exchange-header-placement">
+.apsan-exchange-header-button{height:52px!important;min-width:112px!important;padding:0 16px!important;border-radius:28px!important;border:1px solid #d7e3f0!important;background:linear-gradient(135deg,#0b4b88,#082f64)!important;color:#fff!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;text-decoration:none!important;font-size:14px!important;font-weight:850!important;white-space:nowrap!important;box-shadow:0 4px 12px rgba(5,35,75,.16)!important;transition:transform .2s,box-shadow .2s!important}
+.apsan-exchange-header-button i{font-size:19px!important;color:#f4ce70!important}
+.apsan-exchange-header-button:hover{transform:translateY(-2px)!important;box-shadow:0 7px 17px rgba(5,35,75,.22)!important}
+#apsanExchangeLauncher{display:none!important}
+@media(max-width:900px){.apsan-exchange-header-button{height:44px!important;min-width:44px!important;width:44px!important;padding:0!important;border-radius:50%!important;font-size:0!important;gap:0!important}.apsan-exchange-header-button i{font-size:18px!important}}
+@media(max-width:480px){.apsan-header-actions{gap:8px!important}.apsan-exchange-header-button{height:40px!important;width:40px!important;min-width:40px!important}}
+</style>
 </head>
 <body data-theme="light">
 <div class="mobile-overlay" id="mobileOverlay" onclick="toggleMobileMenu()"></div>
@@ -2147,6 +2156,7 @@ body{background:radial-gradient(circle at 10% 0%,rgba(34,199,232,.08),transparen
     <div class="apsan-brand-promise">Soluções Integradas<br>de Serviços entre<br><strong>Angola e Namíbia</strong></div>
     <div class="apsan-header-actions">
       <button class="apsan-round-action" type="button" aria-label="Explorar serviços" onclick="switchTab('services', event)"><i class="fas fa-search"></i></button>
+      <a class="apsan-exchange-header-button" href="cambio-da-fronteira.html" aria-label="Consultar câmbio do dia"><i class="fas fa-coins" aria-hidden="true"></i><span>Câmbio</span></a>
       <button class="apsan-round-action apsan-notification-action" type="button" aria-label="Ver novidades" onclick="toggleApsanNews(event)"><i class="far fa-bell"></i><span></span></button>
       <a class="apsan-client-button" href="#client-area" onclick="switchTab('client-area', event)"><i class="fas fa-user"></i> Área do Cliente</a>
       <button type="button" class="menu-toggle-mobile apsan-mobile-menu" id="apsanExploreMenuButton" onclick="toggleMobileMenu(event)" title="Explorar a plataforma" aria-label="Abrir menu de navegação" aria-controls="navLinks" aria-expanded="false"><i class="fas fa-ellipsis-v" id="menuIcon"></i></button>
@@ -2161,7 +2171,7 @@ body{background:radial-gradient(circle at 10% 0%,rgba(34,199,232,.08),transparen
       <li><a class="nav-tab" href="publicacoes.html"><i class="far fa-newspaper"></i> Publicações</a></li>
       <li><a class="nav-tab" href="produtos.html"><i class="fas fa-store"></i> Produtos</a></li>
       <li><a class="nav-tab" href="videos.html"><i class="fab fa-youtube"></i> Vídeos</a></li>
-      <li><a class="nav-tab apsan-exchange-nav-link" href="cambio-da-fronteira.html"><i class="fas fa-money-bill-transfer"></i> Câmbio do Dia da Fronteira</a></li>
+      
       <li><a class="nav-tab" href="#contact" onclick="switchTab('contact', event)"><i class="fas fa-phone"></i> Contacto</a></li>
       <li class="apsan-menu-booking-item"><a class="nav-tab apsan-menu-booking-link" href="#marcar-consulta" onclick="event.preventDefault(); closeApsanExploreMenu(); openApsanMedicalBooking();"><i class="fas fa-calendar-check"></i> Marcar Consulta Médica na Namíbia</a></li>
       <li class="apsan-menu-client-item"><a class="nav-tab" href="#client-area" onclick="switchTab('client-area', event); closeApsanExploreMenu();"><i class="fas fa-user"></i> Área do Cliente</a></li>
@@ -4705,7 +4715,7 @@ body{background:#f5f8fb!important;color:#082b55!important;font-family:Arial,Helv
 .apsan-ex-updated{margin-top:13px;color:#8393a7;font-size:10px;line-height:1.5}
 @media(max-width:520px){#apsanExchangeLauncher{right:12px;bottom:14px;padding:12px 15px;font-size:12px}#apsanExchangeWidget{padding:19px;border-radius:18px}.apsan-ex-rates{gap:7px}.apsan-ex-rate{padding:12px}.apsan-ex-rate strong{font-size:18px}.apsan-ex-fields{grid-template-columns:1fr}}
 </style>
-<a id="apsanExchangeLauncher" href="cambio-da-fronteira.html" aria-label="Consultar o Câmbio do Dia da Fronteira">⇄ Câmbio do Dia da Fronteira</a>
+
 <div id="apsanExchangeOverlay" aria-hidden="true">
  <section id="apsanExchangeWidget" role="dialog" aria-modal="true" aria-labelledby="apsanExchangeTitle">
   <div class="apsan-ex-head"><div><h2 id="apsanExchangeTitle">Câmbio do dia</h2><p>Consulte as taxas de troca entre o Dólar Namibiano (NAD) e o Kwanza (AOA).</p></div><button id="apsanExchangeClose" type="button" aria-label="Fechar">×</button></div>
