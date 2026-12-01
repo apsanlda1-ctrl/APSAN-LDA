@@ -4745,11 +4745,18 @@ const db=getDatabase(app),$=id=>document.getElementById(id);
 let rates=null,openedAt=0,listenerReady=false;
 const numberFormat=new Intl.NumberFormat("pt-AO",{minimumFractionDigits:2,maximumFractionDigits:2});
 const format=(v,c)=>numberFormat.format(v)+" "+c;
-function parseAmount(value){let s=String(value??"").trim().replace(/\\s/g,"");if(!s)return NaN;if(s.includes(",")){s=s.replace(/\\./g,"").replace(",",".");}else if((s.match(/\\./g)||[]).length>1){const p=s.split(".");s=p.slice(0,-1).join("")+"."+p[p.length-1];}else if(/\\.\\d{3}$/.test(s)){s=s.replace(".","");}return Number(s);}
+function parseAmount(value){
+ let s=String(value??"").trim().replace(/\s/g,"");
+ if(!s)return NaN;
+ if(s.includes(",")){s=s.replace(/\./g,"").replace(",",".");}
+ else if((s.match(/\./g)||[]).length>1){const p=s.split(".");s=p.slice(0,-1).join("")+"."+p[p.length-1];}
+ else if(/\.\d{3}$/.test(s)){s=s.replace(".","");}
+ return Number(s);
+}
 function formatAmountInput(){const input=$("apsanExAmount"),amount=parseAmount(input.value);if(Number.isFinite(amount))input.value=numberFormat.format(amount);}
 function calculate(){
  const amount=parseAmount($("apsanExAmount").value),dir=$("apsanExDirection").value;
- if(!rates){$("apsanExResult").textContent="As taxas ainda não estão disponíveis.";return;}
+ if(!rates){$("apsanExResult").textContent="Taxas indisponíveis.";return;}
  if(!Number.isFinite(amount)||amount<=0){$("apsanExResult").textContent="Introduza um valor válido.";return;}
  let result,currency;
  if(dir==="nad"){const rate=Number(rates.nadToKz);if(!(rate>0)){$("apsanExResult").textContent="Taxa NAD → AOA indisponível.";return;}result=amount*rate;currency="Kz";}
@@ -4766,7 +4773,7 @@ function paint(){
   $("apsanExNadRate").textContent=Number(rates.nadToKz)>0?format(rates.nadToKz,"Kz"):"—";
   $("apsanExKzRate").textContent=Number(rates.kzToNad)>0?format(rates.kzToNad,"Kz"):"—";
   $("apsanExUpdated").textContent=rates.updatedAt?"Última actualização: "+new Date(Number(rates.updatedAt)).toLocaleString("pt-AO"):"";
-  $("apsanExResult").textContent="Introduza o valor e clique em Converter.";
+  $("apsanExResult").textContent="—";
  },wait);
 }
 $("apsanExchangeLauncher").addEventListener("click",()=>{
@@ -4779,8 +4786,8 @@ function close(){ $("apsanExchangeOverlay").classList.remove("open");$("apsanExc
 $("apsanExchangeClose").addEventListener("click",close);
 $("apsanExchangeOverlay").addEventListener("click",e=>{if(e.target===$("apsanExchangeOverlay"))close();});
 $("apsanExAmount").addEventListener("blur",formatAmountInput);
-$("apsanExDirection").addEventListener("change",()=>{$("apsanExResult").textContent="Clique em Converter para calcular.";});
-$("apsanExConvert").addEventListener("click",calculate);
+$("apsanExDirection").addEventListener("change",calculate);
+$("apsanExConvert").addEventListener("click",()=>{formatAmountInput();calculate();});
 $("apsanExAmount").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();formatAmountInput();calculate();}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
 </script>
