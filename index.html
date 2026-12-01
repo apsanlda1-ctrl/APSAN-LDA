@@ -4677,5 +4677,95 @@ body{background:#f5f8fb!important;color:#082b55!important;font-family:Arial,Helv
  #apsan-medical-booking .apsan-medical-close{display:none!important}
 }
 </style>
+
+<!-- APSAN · Consulta pública do câmbio do dia -->
+<style id="apsan-exchange-widget-style">
+#apsanExchangeLauncher{position:fixed;right:18px;bottom:22px;z-index:9990;border:0;border-radius:999px;padding:14px 19px;background:linear-gradient(120deg,#082d59,#0876c9);color:#fff;font-weight:850;font-size:14px;box-shadow:0 10px 28px #062b5b40;cursor:pointer}
+#apsanExchangeOverlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:18px;background:#06172dcc}
+#apsanExchangeOverlay.open{display:flex}
+#apsanExchangeWidget{width:min(560px,100%);max-height:90dvh;overflow:auto;background:#fff;color:#102b55;border-radius:22px;padding:24px;box-shadow:0 25px 80px #00152f55}
+#apsanExchangeWidget *{box-sizing:border-box}
+.apsan-ex-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.apsan-ex-head h2{font-size:23px;color:#082e63;margin:0 0 6px}
+.apsan-ex-head p{font-size:12px;color:#71839a;line-height:1.5}
+#apsanExchangeClose{width:36px;height:36px;border:0;border-radius:50%;background:#edf3fa;color:#183b67;font-size:23px;cursor:pointer}
+.apsan-ex-loading{padding:22px 12px;text-align:center;color:#52708e;font-size:13px}
+.apsan-ex-rates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.apsan-ex-rate{padding:15px;border:1px solid #dce7f4;border-radius:14px;background:#f6f9fe}
+.apsan-ex-rate small{display:block;color:#73859b;font-size:11px}
+.apsan-ex-rate strong{display:block;margin:7px 0 4px;color:#082e68;font-size:22px;overflow-wrap:anywhere}
+.apsan-ex-rate span{font-size:10px;color:#7b8da3}
+.apsan-ex-converter{padding:17px;border-radius:15px;background:#edf5ff}
+.apsan-ex-converter h3{font-size:15px;color:#0b356b;margin:0 0 12px}
+.apsan-ex-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.apsan-ex-fields label{display:block;font-size:11px;font-weight:800;color:#385674}
+.apsan-ex-fields input,.apsan-ex-fields select{width:100%;height:45px;margin-top:6px;border:1px solid #d2deed;border-radius:10px;padding:0 11px;background:#fff;color:#183b62;font:inherit}
+.apsan-ex-result{margin-top:12px;padding:13px;border-radius:11px;background:#fff;color:#0a3973;font-size:18px;font-weight:900;overflow-wrap:anywhere}
+.apsan-ex-updated{margin-top:13px;color:#8393a7;font-size:10px;line-height:1.5}
+@media(max-width:520px){#apsanExchangeLauncher{right:12px;bottom:14px;padding:12px 15px;font-size:12px}#apsanExchangeWidget{padding:19px;border-radius:18px}.apsan-ex-rates{gap:7px}.apsan-ex-rate{padding:12px}.apsan-ex-rate strong{font-size:18px}.apsan-ex-fields{grid-template-columns:1fr}}
+</style>
+<button id="apsanExchangeLauncher" type="button">⇄ Câmbio do dia</button>
+<div id="apsanExchangeOverlay" aria-hidden="true">
+ <section id="apsanExchangeWidget" role="dialog" aria-modal="true" aria-labelledby="apsanExchangeTitle">
+  <div class="apsan-ex-head"><div><h2 id="apsanExchangeTitle">Câmbio do dia</h2><p>Consulte as taxas de troca entre o Dólar Namibiano (NAD) e o Kwanza (AOA).</p></div><button id="apsanExchangeClose" type="button" aria-label="Fechar">×</button></div>
+  <div id="apsanExchangeLoading" class="apsan-ex-loading">A consultar o câmbio actualizado…</div>
+  <div id="apsanExchangeContent" hidden>
+   <div class="apsan-ex-rates">
+    <article class="apsan-ex-rate"><small>1 NAD equivale a</small><strong id="apsanExNadRate">—</strong><span>NAD → Kwanza (AOA)</span></article>
+    <article class="apsan-ex-rate"><small>1 Kwanza equivale a</small><strong id="apsanExKzRate">—</strong><span>Kwanza (AOA) → NAD</span></article>
+   </div>
+   <div class="apsan-ex-converter"><h3>Simular troca de moeda</h3>
+    <div class="apsan-ex-fields">
+     <label>Valor a converter<input id="apsanExAmount" type="number" min="0" step="any" value="100" placeholder="Introduza o valor"></label>
+     <label>Direcção<select id="apsanExDirection"><option value="nad">NAD → Kwanza (AOA)</option><option value="kz">Kwanza (AOA) → NAD</option></select></label>
+    </div>
+    <div class="apsan-ex-result" id="apsanExResult">—</div>
+   </div>
+   <div class="apsan-ex-updated" id="apsanExUpdated"></div>
+  </div>
+ </section>
+</div>
+<script type="module" id="apsan-exchange-public-module">
+import {getApps,initializeApp} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import {getDatabase,ref,onValue} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js";
+const cfg={apiKey:"AIzaSyBe28uhKKzOycocioX0YyyUZ0jmODDAnCM",authDomain:"apsan-web-manegment.firebaseapp.com",databaseURL:"https://apsan-web-manegment-default-rtdb.firebaseio.com",projectId:"apsan-web-manegment",storageBucket:"apsan-web-manegment.firebasestorage.app",messagingSenderId:"1026894206568",appId:"1:1026894206568:web:a8896e7caf7f14d6118ddd"};
+const app=getApps().find(x=>x.name==="apsan-exchange-public")||initializeApp(cfg,"apsan-exchange-public");
+const db=getDatabase(app),$=id=>document.getElementById(id);
+let rates=null,openedAt=0,listenerReady=false;
+const format=(v,c)=>new Intl.NumberFormat("pt-AO",{maximumFractionDigits:2}).format(v)+" "+c;
+function calculate(){
+ const amount=Number($("apsanExAmount").value||0),dir=$("apsanExDirection").value;
+ if(!rates||!(amount>=0)){ $("apsanExResult").textContent="Introduza um valor válido.";return; }
+ const rate=dir==="nad"?Number(rates.nadToKz):Number(rates.kzToNad);
+ const currency=dir==="nad"?"Kz":"NAD";
+ $("apsanExResult").textContent=Number.isFinite(rate)&&rate>0?format(amount*rate,currency):"Taxa indisponível.";
+}
+function paint(){
+ if(!rates||!openedAt)return;
+ const wait=Math.max(0,2200-(Date.now()-openedAt));
+ setTimeout(()=>{
+  if(!$("apsanExchangeOverlay").classList.contains("open"))return;
+  $("apsanExchangeLoading").hidden=true;
+  $("apsanExchangeContent").hidden=false;
+  $("apsanExNadRate").textContent=Number(rates.nadToKz)>0?format(rates.nadToKz,"Kz"):"—";
+  $("apsanExKzRate").textContent=Number(rates.kzToNad)>0?format(rates.kzToNad,"NAD"):"—";
+  $("apsanExUpdated").textContent=rates.updatedAt?"Última actualização: "+new Date(Number(rates.updatedAt)).toLocaleString("pt-AO"):"";
+  calculate();
+ },wait);
+}
+$("apsanExchangeLauncher").addEventListener("click",()=>{
+ openedAt=Date.now();$("apsanExchangeOverlay").classList.add("open");$("apsanExchangeOverlay").setAttribute("aria-hidden","false");
+ $("apsanExchangeLoading").hidden=false;$("apsanExchangeContent").hidden=true;
+ if(!listenerReady){listenerReady=true;onValue(ref(db,"apsanExchangeRates/current"),snap=>{rates=snap.val();if($("apsanExchangeOverlay").classList.contains("open"))paint();},err=>{$("apsanExchangeLoading").textContent="Não foi possível consultar o câmbio neste momento. Tente novamente.";console.error("[APSAN exchange]",err);});}
+ else if(rates)paint();
+});
+function close(){ $("apsanExchangeOverlay").classList.remove("open");$("apsanExchangeOverlay").setAttribute("aria-hidden","true"); }
+$("apsanExchangeClose").addEventListener("click",close);
+$("apsanExchangeOverlay").addEventListener("click",e=>{if(e.target===$("apsanExchangeOverlay"))close();});
+$("apsanExAmount").addEventListener("input",calculate);
+$("apsanExDirection").addEventListener("change",calculate);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
+</script>
+
 </body>
 </html>
