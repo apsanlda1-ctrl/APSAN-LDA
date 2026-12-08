@@ -54,7 +54,8 @@
       "telephone": [
         "+244 944 403 093",
         "+244 946 195 402",
-        "+244 934 437 739"
+        "+244 934 437 739",
+        "+244 812 194 801"
       ],
       "address": {
         "@type": "PostalAddress",
@@ -2189,7 +2190,7 @@ body{background:radial-gradient(circle at 10% 0%,rgba(34,199,232,.08),transparen
           <button class="apsan-btn-gold" onclick="switchTab('services', event)">Conheça os nossos serviços <i class="fas fa-arrow-right"></i></button>
           <button type="button" class="apsan-medical-cta" onclick="openApsanMedicalBooking()"><i class="fas fa-calendar-check"></i> Marcar Consulta Médica na Namíbia</button>
           <a class="apsan-publications-cta" href="publicacoes.html"><i class="far fa-newspaper"></i> Ver publicações</a>
-          <a class="apsan-btn-outline apsan-whatsapp-icon-only" href="https://wa.me/244944403093" target="_blank" rel="noopener noreferrer" aria-label="Fale connosco pelo WhatsApp" title="Fale connosco pelo WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+          <a class="apsan-btn-outline apsan-whatsapp-icon-only" href="https://wa.me/244812194801" target="_blank" rel="noopener noreferrer" aria-label="Fale connosco pelo WhatsApp" title="Fale connosco pelo WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
         </div>
       </div>
       <div class="apsan-hospital-stack apsan-hospital-slider" id="apsanHospitalSlider" aria-label="Hospitais parceiros na Namíbia">
@@ -2453,7 +2454,7 @@ Este pedido também foi registado no painel administrativo da APSAN, LDA.`;
   const record={...patient,createdAt:Date.now(),status:"new",history:{fileName:history.name,mimeType:history.type||"application/octet-stream",size:history.size,data:historyData},proof:{fileName:proof.name,mimeType:proof.type||"application/octet-stream",size:proof.size,data:proofData}};
   const item=push(ref(db,"apsanMedicalAppointments"));
   await set(item,record);
-  const url="https://wa.me/244944403093?text="+encodeURIComponent(msg);
+  const url="https://wa.me/244812194801?text="+encodeURIComponent(msg);
   if(wa&&!wa.closed)wa.location.href=url;else window.location.href=url;
   alert("Pedido registado no painel administrativo. A conversa da APSAN será aberta com os dados preenchidos. Anexe os dois documentos no WhatsApp e carregue em Enviar.");
  }catch(err){
@@ -2761,7 +2762,7 @@ Este pedido também foi registado no painel administrativo da APSAN, LDA.`;
 </div>
 <div class="faq-card" onclick="toggleFaq(this)">
 <h4><span>12. Como posso acompanhar o estado de uma encomenda ou serviço em curso?</span> <i class="fas fa-chevron-down"></i></h4>
-<div class="faq-answer">Pode aceder à Área do Cliente no nosso portal ou contactar diretamente o seu gestor de conta através do nosso canal de suporte rápido no WhatsApp pelo número <strong>+244 944 403 093</strong>.</div>
+<div class="faq-answer">Pode aceder à Área do Cliente no nosso portal ou contactar diretamente o seu gestor de conta através do nosso canal de suporte rápido no WhatsApp pelo número <strong>+244 812 194 801</strong>.</div>
 </div>
 </div>
 </section>
@@ -2774,7 +2775,8 @@ Este pedido também foi registado no painel administrativo da APSAN, LDA.`;
 <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
 <div>
 <strong style="font-size: 13px; color: var(--text-muted); text-transform: uppercase;">Telemóvel &amp; WhatsApp:</strong>
-<p style="font-size: 15px; margin-top: 3px;"><i class="fab fa-whatsapp" style="color: var(--primary-color);"></i> +244 944 403 093</p>
+<p style="font-size: 15px; margin-top: 3px;"><i class="fab fa-whatsapp" style="color: var(--primary-color);"></i> <a href="https://wa.me/244812194801" target="_blank" rel="noopener noreferrer">+244 812 194 801</a> (WhatsApp)</p>
+         <p style="font-size: 15px;"><i class="fas fa-phone-alt" style="color: var(--primary-color);"></i> +244 944 403 093</p>
 <p style="font-size: 15px;"><i class="fas fa-phone-alt" style="color: var(--primary-color);"></i> +244 946 195 402</p>
 <p style="font-size: 15px;"><i class="fas fa-phone-alt" style="color: var(--primary-color);"></i> +244 934 437 739</p>
 </div>
@@ -2848,11 +2850,11 @@ Este pedido também foi registado no painel administrativo da APSAN, LDA.`;
     <div class="apsan-footer-grid apsan-footer-contact-hours">
       <section class="apsan-footer-column apsan-footer-contacts">
         <h4>Contactos</h4>
-        <p><i class="fas fa-phone-alt"></i><span><a href="tel:+244944403093">+244 944 403 093</a><br><a href="tel:+244946195402">+244 946 195 402</a><br><a href="tel:+244934437739">+244 934 437 739</a></span></p>
+        <p><i class="fas fa-phone-alt"></i><span><a href="tel:+244944403093">+244 944 403 093</a><br><a href="tel:+244946195402">+244 946 195 402</a><br><a href="tel:+244934437739">+244 934 437 739</a><br><a href="tel:+244812194801">+244 812 194 801</a></span></p>
         <p><i class="fas fa-envelope"></i><a href="mailto:info@apsanlda.com">info@apsanlda.com</a></p>
         <p><i class="fas fa-map-marker-alt"></i><span>Namacunde / Santa Clara<br>Cunene – Angola</span></p>
         <p><i class="fas fa-file-invoice"></i><span><strong>NIF:</strong> 5002085011</span></p>
-        <a class="apsan-footer-whatsapp apsan-whatsapp-icon-only" href="https://wa.me/244944403093" target="_blank" rel="noopener noreferrer" aria-label="Fale connosco pelo WhatsApp" title="Fale connosco pelo WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
+        <a class="apsan-footer-whatsapp apsan-whatsapp-icon-only" href="https://wa.me/244812194801" target="_blank" rel="noopener noreferrer" aria-label="Fale connosco pelo WhatsApp" title="Fale connosco pelo WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
       </section>
       <section class="apsan-footer-column apsan-footer-follow">
         <h4>Horário de atendimento</h4>
@@ -2990,7 +2992,7 @@ body{background-color:#f3f7fb!important;color:#10243e}
     website:'https://apsanlda.com/',
     nif:'5002085011',
     email:'info@apsanlda.com',
-    phones:['+244 944 403 093 (WhatsApp)','+244 946 195 402','+244 934 437 739'],
+    phones:['+244 812 194 801 (WhatsApp oficial)','+244 944 403 093','+244 946 195 402','+244 934 437 739'],
     locations:'Sede: Namacunde / Santa Clara, Cunene - Angola. Escritório: Ondjiva, Cunene - Angola.',
     hours:{
       weekdays:'Segunda a sexta-feira: das 08h00 às 18h00.',
@@ -4170,7 +4172,7 @@ body{background:#f5f8fb!important;color:#082b55!important;font-family:Arial,Helv
         if(!saved.exists())throw new Error("O Firebase não confirmou a gravação da solicitação.");
         console.info("[APSAN] Solicitação guardada no painel administrativo:",requestRef.key);
         alert("A sua solicitação foi registada na administração da APSAN. A conversa do WhatsApp será aberta agora para concluir o contacto.");
-        const url="https://wa.me/244944403093?text="+encodeURIComponent(msg);
+        const url="https://wa.me/244812194801?text="+encodeURIComponent(msg);
         if(wa&&!wa.closed)wa.location.href=url;else window.location.href=url;
       }catch(err){console.error("[APSAN Service Request]",err);if(wa&&!wa.closed)wa.close();alert("Não foi possível registar a solicitação na administração. Verifique a ligação à internet e tente novamente. "+(err.message||err));}
       finally{btn.disabled=false;btn.innerHTML=original;}
